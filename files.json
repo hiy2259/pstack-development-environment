@@ -1,0 +1,242 @@
+[
+  {
+    "path": "guides/agent-roles.md",
+    "sha256": "95328acdf17bcbc093741bd0ef1e14365c5c1e57cc6c7551404c961f67bef3e8"
+  },
+  {
+    "path": "guides/devkit.md",
+    "sha256": "016f168b07a84472e328e783892fc53aeadebde26516965c7e06179cd41c4127"
+  },
+  {
+    "path": "guides/handoff.md",
+    "sha256": "4f7b264dc5dfaed9ff8ede91fbe023158047ed044f1fa9a1600bbff60258818d"
+  },
+  {
+    "path": "guides/instruction-scope.md",
+    "sha256": "2f386e2c9e671c1c936e66279d3fb6133f20125fc6d477b4014846e47594b3d1"
+  },
+  {
+    "path": "guides/interview.md",
+    "sha256": "c8a50a09824c69675e6a45575744ea5e70be79bd730304fea939eca1c9d994a8"
+  },
+  {
+    "path": "guides/korean-document.md",
+    "sha256": "f964196b8f0ef8c22fcfe84d27838fa85a8c58faf0fdc3f314b7bbf114fd633c"
+  },
+  {
+    "path": "guides/pstack-prompt.md",
+    "sha256": "881625ec29b168798c38bb5554263dfa2897e65f39c8912955b355b9a9778f07"
+  },
+  {
+    "path": "guides/pstack-verification.md",
+    "sha256": "16cd04a3882affaf7543cb6d72b0a5fc29816f800b2cf13deedb4613a8a525ae"
+  },
+  {
+    "path": "helpers/agent_policy.py",
+    "sha256": "216c5d501fb4008d2c90a78d33cac1330d6637e925278dab734bf43e2a714c32"
+  },
+  {
+    "path": "helpers/devkit.py",
+    "sha256": "7c9c62f1fbb211be4b5972391dfe0bf7f226e3ed4a1442047d18b54e7d165175"
+  },
+  {
+    "path": "helpers/handoff_tidy.py",
+    "sha256": "52d6ed0f24c33e9daf0a868d274dd6c6fc63dacff7750fa409e1bce32a6659cf"
+  },
+  {
+    "path": "helpers/pstack_prompt_check.py",
+    "sha256": "f92ea9255dbe598181ebe02493ac4e1543d29048510d057c8da0a8c128bfe897"
+  },
+  {
+    "path": "helpers/statusline-combo.mjs",
+    "sha256": "4c030ab99879e8629a5858d6507059cd9028301338d8da4926baad7bbb7d5c6a"
+  },
+  {
+    "path": "helpers/statusline-main.mjs",
+    "sha256": "67f2ac4db77177859133506dab473ca30ed847dfb56549af3de8a75c8f37baff"
+  },
+  {
+    "path": "helpers/statusline-progress.mjs",
+    "sha256": "cb6773ece5578c48a378c3f4f07f3f29f2d93fc0ed888bed9c42fe18fe00940b"
+  },
+  {
+    "path": "hooks/agent-role-policy.mjs",
+    "sha256": "ba618e4980679f6d4b6dc81e1e5e193e89e4f338fb6f869beae0d6240b86ffa0"
+  },
+  {
+    "path": "hooks/agent-spawn-guard.mjs",
+    "sha256": "16cd675b2785c897edc01406630f3763d05b50a491ac62f8a58b6ee2b40e0f2c"
+  },
+  {
+    "path": "hooks/ask-guard.mjs",
+    "sha256": "17fcf66e51280f731dd121fa728ad617c1bae693d5c331c15391afa73d29ef38"
+  },
+  {
+    "path": "hooks/bash-guard.mjs",
+    "sha256": "d561e5aad39412cb8d13419a3574d772e5a4388d9772208f35ccc2e2f9e609e5"
+  },
+  {
+    "path": "hooks/bash-guard.sh",
+    "sha256": "d13081bf5c505f933cc02e9ebb883af1f4d86b80a14c72e8100b67ffd120f91b"
+  },
+  {
+    "path": "hooks/claude-dir-check.mjs",
+    "sha256": "2b11f751db19be3906e13141e1ed380a7495a5dcc702be03d2f5531c5951f4ce"
+  },
+  {
+    "path": "hooks/claude-dir-guard.mjs",
+    "sha256": "ff3de61103a4171f7527e8653b0f8c582076281e5d77872129a1dd41ee4b2f1a"
+  },
+  {
+    "path": "hooks/compact-recall.mjs",
+    "sha256": "19871004386af932356edc4659254058055e5d2eed0c02454f9da73b4cf77686"
+  },
+  {
+    "path": "hooks/kdp-scope-guard.mjs",
+    "sha256": "38f0f167cbb8893b28fba458d48f4b10328f1619cc27c5017ae4879f423815f1"
+  },
+  {
+    "path": "hooks/new-version-check.mjs",
+    "sha256": "afa9a4456b8c8f328c6ac6a3c1886cc97f927e80afcb43fc20269fb55937e00a"
+  },
+  {
+    "path": "hooks/pstack-version-check.mjs",
+    "sha256": "400b71e2472197d7f2fc3be0b4b7fcdd2522f9c7257ad4412169d68c69293f14"
+  },
+  {
+    "path": "hooks/rule-copy-check.mjs",
+    "sha256": "defb938de2722e0fcc0b8ba0815980898475365fea8daf827446fa401d7b300b"
+  },
+  {
+    "path": "hooks/shell-read.mjs",
+    "sha256": "70f3cb73f6b47eae2c2cf52b7169dc384ed4c01163a303b1355161d787385580"
+  },
+  {
+    "path": "hooks/subagent-reply-size.mjs",
+    "sha256": "424bb51e4fe690e1e036ca76025cccf4435f68fc0223700273ef359afd0c83df"
+  },
+  {
+    "path": "hooks/taskstop-finish.mjs",
+    "sha256": "ba3bedbd5d9b028a9a18cb705afa86a425982548977e961600ef0f6c8a2217e9"
+  },
+  {
+    "path": "policy/agent-roles.json",
+    "sha256": "bebf743557f4ebb24b70e2423ad11ea49fec90cdd61b23937813dd5e8852a7b8"
+  },
+  {
+    "path": "policy/pstack-baseline.json",
+    "sha256": "59ab7e9093220c49f6b9a0a2844df75dab4dc264d96aa3c40ced6d83c1e56557"
+  },
+  {
+    "path": "rules/agent-roles.md",
+    "sha256": "35898cbe72203616e3a80ee97967d841c325e7f20c966ab7d887ffa3bfe0966e"
+  },
+  {
+    "path": "rules/devkit.md",
+    "sha256": "b8076ce7c2c136f665c78f7bc68d34493439b9b180a6181df68bc0d5357c5224"
+  },
+  {
+    "path": "rules/git-commit.md",
+    "sha256": "f27f00ecfd3e2ae47d45104e2367a1d3e6649987eb9c328dbcfda6d80fe81502"
+  },
+  {
+    "path": "rules/handoff.md",
+    "sha256": "a0bfe5d30bada9e0963a57278a9a02f17d5b2a57549787d815244cde0a440f39"
+  },
+  {
+    "path": "rules/instruction-scope.md",
+    "sha256": "4ec041f64bc02da0387bf2d78cb76c88c51ec9197e504e0a260296ad725e7879"
+  },
+  {
+    "path": "rules/interview.md",
+    "sha256": "4ff7c716121c855a0eb78729a8b565273ededd84a332d7df540aa852c9b64a23"
+  },
+  {
+    "path": "rules/korean-document.md",
+    "sha256": "5175d59c817a9681fda922d89b59d33f08d8c453cd8633f94e189f49232ad442"
+  },
+  {
+    "path": "rules/pstack-korean.md",
+    "sha256": "ec7b32c8af43eeaf3c5ff1a42f9287784903fff396760a448eebdf9cf46c3233"
+  },
+  {
+    "path": "rules/pstack-models.md",
+    "sha256": "e63775f5f99f99f0a1d0b5c85928294a31310165b53e4811b89fca6a4e91439d"
+  },
+  {
+    "path": "rules/pstack-prompt.md",
+    "sha256": "5521940c72c82d7320f0cd75aa2833da3102d4c289624d6e49e0726ca40dd327"
+  },
+  {
+    "path": "rules/pstack-verification.md",
+    "sha256": "fccd4e1ce7a8ac3046e0b281581b6138a58d6676ffb2d16ef6f2d44f93666fb4"
+  },
+  {
+    "path": "skills/grill-me/SKILL.md",
+    "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+  },
+  {
+    "path": "skills/grill-me/agents/openai.yaml",
+    "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+  },
+  {
+    "path": "skills/grilling/SKILL.md",
+    "sha256": "befdff1e27a1dfe2a294d5871169ac1afe16d983911daa4f32627514a48c1e15"
+  },
+  {
+    "path": "skills/grilling/agents/openai.yaml",
+    "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+  },
+  {
+    "path": "skills/handoff/SKILL.md",
+    "sha256": "ceee33c281ae1aabce92cddc1c39128c190ae7316063d010332c6deecc5cfc37"
+  },
+  {
+    "path": "skills/korean-draft-polish/SKILL.md",
+    "sha256": "dea1929f2c5126ead34969da2139189ba0f7102beb990db47c4e5c1237f48c35"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/규범-요약.md",
+    "sha256": "fa65ef53640d086f1f5b331d768d2076322244af68e5b9b3c7bb5043cc27336d"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/낱말-목록.md",
+    "sha256": "8a6ef5bf308fd0aa5c3682ec96df4fb97eccfc0d2d57dbf55766fb6217d40c03"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/로마자-표기-일람.md",
+    "sha256": "1b08106a01cc846e33fa42a5c022e4a5e9e033472591ede5c27144c6d94648a5"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/로마자-표기.md",
+    "sha256": "f0fc6e159fcd6d5b1b294988217ca19b9d5b53de448a8a6818f94d1648385a2a"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/맞춤법-표준어.md",
+    "sha256": "9ffb37ecca6f99ea264dbd31180b12a0b737374bbf095481e5f3e46f5e931108"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/문장-부호.md",
+    "sha256": "cb01fa0929fd31f9647eb51d43d6cc4359291fbbe765f8faa0d636725822b762"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/외래어-표기-표.md",
+    "sha256": "3b36f2b4cf6f9f2e1e139fd904920edd3e1330d0e00ab6c4dbc6536c8649b40b"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/외래어-표기.md",
+    "sha256": "73309bf3b95e61bb7453c372fe1624173efadc42bb2bb1410751fd0f29c22db5"
+  },
+  {
+    "path": "skills/korean-draft-polish/references/점검-기준.md",
+    "sha256": "a2eb34ec79158dafd5e0888c83400bf0246b0dbf4139ffad41ece063ff526316"
+  },
+  {
+    "path": "skills/korean-draft-polish/scripts/kdp_check.py",
+    "sha256": "f7c7da9e0d627234383855bff5c3f6aa231ca77e623edfa35af55937f2ff3b4f"
+  },
+  {
+    "path": "skills/korean-draft-polish/scripts/rules.tsv",
+    "sha256": "d2adda3d50c4a898544ace8860479b19509f735f5bf7c55b20221a55ef8edcda"
+  }
+]

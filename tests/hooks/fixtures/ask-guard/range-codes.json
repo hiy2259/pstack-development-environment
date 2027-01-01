@@ -1,0 +1,19 @@
+{
+  "questions": [
+    {
+      "question": "동아리방 책장 옮길 자리 S1~S11 과 창고 정리 일 A1·A2 를 이대로 진행할까요?",
+      "header": "책장 정리",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "가. 목록대로 진행 (추천)",
+          "description": "412c805 에서 새 목록 books/spring-0.5.1 을 만들어 S1~S11 을 옮기고, 창고 열쇠를 바꾼 뒤 A1·A2 를 합니다."
+        },
+        {
+          "label": "나. 책장을 그대로 둔다",
+          "description": "S1~S10 만 books/spring-0.5.0 목록에 이어 적고 목록 번호는 0.5.0 으로 둡니다."
+        }
+      ]
+    }
+  ]
+}

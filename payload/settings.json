@@ -1,0 +1,329 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "TaskStop",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/taskstop-finish.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/bash-guard.sh\"",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/claude-dir-guard.mjs\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/ask-guard.mjs\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "SubagentHandback",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/subagent-reply-size.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|SubagentHandback",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/agent-spawn-guard.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/kdp-scope-guard.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/agent-role-policy.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/rule-copy-check.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/pstack-version-check.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/new-version-check.mjs\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/claude-dir-check.mjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/compact-recall.mjs\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/subagent-reply-size.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/helpers/statusline-combo.mjs\""
+  },
+  "outputStyle": "fluent-korean:fluent-korean",
+  "includeGitInstructions": false,
+  "permissions": {
+    "allow": [
+      "Bash(pwd:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(which:*)",
+      "Bash(echo:*)",
+      "Bash(date:*)",
+      "Bash(stat:*)",
+      "Bash(tr:*)",
+      "Bash(basename:*)",
+      "Bash(dirname:*)",
+      "Bash(realpath:*)",
+      "Bash(readlink:*)",
+      "Bash(node --version:*)",
+      "Bash(npx --version:*)",
+      "Bash(npx --help:*)",
+      "Bash(claude --version)",
+      "Bash(claude doctor)"
+    ],
+    "ask": [
+      "Bash(git push --force-with-lease:*)",
+      "Bash(gh repo create:*)",
+      "Bash(npx *pstack-development-environment)",
+      "Bash(npx *pstack-development-environment.git)",
+      "Bash(npx *pstack-development-environment#*)",
+      "Bash(npx *pstack-development-environment.git#*)",
+      "Bash(npx *pstack-development-environment* install*)",
+      "Bash(npx *pstack-development-environment* update*)",
+      "Bash(npx *pstack-development-environment* rollback*)",
+      "Bash(npx *pstack-development-environment* remove*)",
+      "Bash(npx *pstack-development-environment* --replace*)",
+      "Bash(npx *pstack-development-environment* --keep*)",
+      "Bash(npx *pstack-development-environment* --install-programs*)",
+      "Bash(npm exec *pstack-development-environment)",
+      "Bash(npm exec *pstack-development-environment.git)",
+      "Bash(npm exec *pstack-development-environment#*)",
+      "Bash(npm exec *pstack-development-environment.git#*)",
+      "Bash(npm exec *pstack-development-environment* install*)",
+      "Bash(npm exec *pstack-development-environment* update*)",
+      "Bash(npm exec *pstack-development-environment* rollback*)",
+      "Bash(npm exec *pstack-development-environment* remove*)",
+      "Bash(npm exec *pstack-development-environment* --replace*)",
+      "Bash(npm exec *pstack-development-environment* --keep*)",
+      "Bash(npm exec *pstack-development-environment* --install-programs*)",
+      "Read(//**/.env)",
+      "Read(//**/.env.*)"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(dd:*)",
+      "Bash(mkfs*)",
+      "Bash(diskutil eraseDisk:*)",
+      "Bash(diskutil eraseVolume:*)",
+      "Bash(diskutil secureErase:*)",
+      "Bash(diskutil zeroDisk:*)",
+      "Bash(diskutil partitionDisk:*)",
+      "Bash(diskutil apfs deleteContainer:*)",
+      "Bash(diskutil apfs deleteVolume:*)",
+      "Bash(crontab -r)",
+      "Bash(crontab -r:*)",
+      "Bash(chmod 777:*)",
+      "Bash(chmod -R 777:*)",
+      "Bash(chown:*)",
+      "Bash(find * -delete)",
+      "Bash(find * -delete*)",
+      "Bash(find * -exec*)",
+      "Bash(find * -execdir*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git stash drop:*)",
+      "Bash(git stash clear:*)",
+      "Bash(git filter-branch:*)",
+      "Bash(git update-ref -d:*)",
+      "Bash(git reflog expire:*)",
+      "Bash(git gc --prune=now:*)",
+      "Bash(npm i -g:*)",
+      "Bash(npm install -g:*)",
+      "Bash(npm i --global:*)",
+      "Bash(npm install --global:*)",
+      "Bash(npm i --location=global:*)",
+      "Bash(npm install --location=global:*)",
+      "Bash(npm uninstall -g:*)",
+      "Bash(npm uninstall --global:*)",
+      "Bash(npm uninstall --location=global:*)",
+      "Bash(npm un -g:*)",
+      "Bash(npm un --global:*)",
+      "Bash(npm un --location=global:*)",
+      "Bash(npm rm -g:*)",
+      "Bash(npm rm --global:*)",
+      "Bash(npm rm --location=global:*)",
+      "Bash(npm r -g:*)",
+      "Bash(npm r --global:*)",
+      "Bash(npm r --location=global:*)",
+      "Bash(npm remove -g:*)",
+      "Bash(npm remove --global:*)",
+      "Bash(npm remove --location=global:*)",
+      "Bash(npm link:*)",
+      "Bash(npm unlink:*)",
+      "Bash(npm publish:*)",
+      "Bash(npm unpublish:*)",
+      "Bash(npm deprecate:*)",
+      "Bash(npm owner:*)",
+      "Bash(npm dist-tag:*)",
+      "Bash(npm login:*)",
+      "Bash(npm logout:*)",
+      "Bash(npm adduser:*)",
+      "Bash(npm access:*)",
+      "Bash(npm token:*)",
+      "Bash(npm config set:*)",
+      "Bash(npm config delete:*)",
+      "Bash(npm set:*)",
+      "Read(//**/.ssh/**)",
+      "Read(//**/id_rsa*)",
+      "Read(//**/id_ed25519*)",
+      "Read(//**/id_dsa*)",
+      "Read(//**/secrets/**)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(//**/.npmrc)",
+      "Read(//**/.aws/**)",
+      "Read(//**/.gnupg/**)",
+      "Read(//**/.netrc)",
+      "Read(//**/.docker/config.json)",
+      "Read(//**/.kube/**)",
+      "Read(//**/.config/gh/hosts.yml)",
+      "Read(//**/*.p12)",
+      "Read(//**/*.pfx)",
+      "Edit(//**/.ssh/**)",
+      "Edit(//**/id_rsa*)",
+      "Edit(//**/id_ed25519*)",
+      "Edit(//**/id_dsa*)",
+      "Edit(//**/secrets/**)",
+      "Edit(//**/*.pem)",
+      "Edit(//**/*.key)",
+      "Edit(//**/.npmrc)",
+      "Edit(//**/.aws/**)",
+      "Edit(//**/.gnupg/**)",
+      "Edit(//**/.netrc)",
+      "Edit(//**/.docker/config.json)",
+      "Edit(//**/.kube/**)",
+      "Edit(//**/.config/gh/hosts.yml)",
+      "Read(//**/target/**)",
+      "Read(//**/build/**)",
+      "Read(//**/dist/out/**)",
+      "Read(//**/build/out/**)",
+      "Read(//**/obj/**)",
+      "Read(//**/dist-*/**)",
+      "Read(//**/.gradle/**)",
+      "Read(//**/.mvn/**)",
+      "Read(//**/.vite/**)",
+      "Read(//**/.nuxt/**)",
+      "Read(//**/.next/**)",
+      "Read(//**/.turbo/**)",
+      "Read(//**/*.class)",
+      "Read(//**/*.jar)",
+      "Read(//**/*.war)",
+      "Read(//**/*.ear)",
+      "Read(//**/*.exe)",
+      "Read(//**/*.dll)",
+      "Read(//**/*.so)",
+      "Read(//**/*.dylib)",
+      "Read(//**/*.min.js)",
+      "Read(//**/*.min.css)",
+      "Read(//**/chunk-*.js)",
+      "Read(//**/chunk-*.css)",
+      "Read(//**/*.map)",
+      "Read(//**/yarn.lock)",
+      "Read(//**/pnpm-lock.yaml)",
+      "Read(//**/composer.lock)"
+    ]
+  }
+}

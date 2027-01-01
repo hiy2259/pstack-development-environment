@@ -1,0 +1,34 @@
+{
+  "marketplaces": [
+    {
+      "name": "cursor-plugins",
+      "url": "https://github.com/cursor/plugins.git",
+      "ref": "559923e0c8236ab1ca43d0ccf56a634248053548"
+    },
+    {
+      "name": "fluent-korean",
+      "url": "https://github.com/snflkd/fluent-korean.git",
+      "ref": "ce8683f0eba8cddb91de4dcd151425ff73e60498"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "pstack@cursor-plugins",
+      "pin": {
+        "version": "0.15.51",
+        "commit": "559923e0c8236ab1ca43d0ccf56a634248053548"
+      }
+    },
+    {
+      "id": "fluent-korean@fluent-korean",
+      "pin": {
+        "version": "1.0.0",
+        "commit": "ce8683f0eba8cddb91de4dcd151425ff73e60498"
+      }
+    },
+    {
+      "id": "context7@claude-plugins-official",
+      "pin": null
+    }
+  ]
+}

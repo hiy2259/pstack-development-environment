@@ -1,0 +1,176 @@
+{
+  "about": "우리 규칙과 도구를 맞춰 둔 pstack 버전과, 우리가 기대는 pstack 파일. hooks/pstack-version-check.mjs(세션 시작 알림)와 설치기(플러그인 버전 고정)가 읽는다. needs 는 새 버전에 반드시 있어야 하는 파일이고 used_by 는 그 이름을 적은 우리 파일과 절이다. watched 는 우리 규칙이 내용을 바꿔 쓰거나 전제로 삼는 글이고 why 는 내용이 바뀌면 다시 볼 우리 규칙이다. 이 파일은 패키지를 만드는 쪽이 고친다. 역할 이름은 policy/agent-roles.json 의 pstack 칸이, 프롬프트 형식은 helpers/pstack_prompt_check.py 의 FORMATS 가 정본이라 여기에 적지 않는다.",
+  "plugin": "pstack@cursor-plugins",
+  "marketplace": {
+    "name": "cursor-plugins",
+    "repo": "cursor/plugins"
+  },
+  "version": "0.15.51",
+  "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
+  "matched": "2026-12-23",
+  "needs": [
+    {
+      "path": "skills/poteto-mode/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절, rules/pstack-korean.md, guides/pstack-prompt.md 2.1절"
+    },
+    {
+      "path": "skills/how/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절"
+    },
+    {
+      "path": "skills/why/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절"
+    },
+    {
+      "path": "skills/architect/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절"
+    },
+    {
+      "path": "skills/arena/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절"
+    },
+    {
+      "path": "skills/reflect/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절"
+    },
+    {
+      "path": "skills/swarm/SKILL.md",
+      "used_by": "rules/pstack-verification.md 5절, guides/pstack-verification.md 2절"
+    },
+    {
+      "path": "skills/interrogate/SKILL.md",
+      "used_by": "rules/pstack-verification.md 1절과 5절, guides/pstack-verification.md 3절"
+    },
+    {
+      "path": "skills/setup-pstack/SKILL.md",
+      "used_by": "rules/instruction-scope.md 「전역 지침」, policy/agent-roles.json 의 pstack_header"
+    },
+    {
+      "path": "skills/unslop/SKILL.md",
+      "used_by": "rules/pstack-korean.md"
+    },
+    {
+      "path": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "used_by": "guides/pstack-verification.md 1절"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "used_by": "rules/pstack-verification.md 1절, guides/pstack-verification.md 2절"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/feature.md",
+      "used_by": "guides/pstack-verification.md 3절"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/bug-fix.md",
+      "used_by": "guides/pstack-verification.md 3절"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/refactoring.md",
+      "used_by": "guides/pstack-verification.md 3절"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/perf-issue.md",
+      "used_by": "guides/pstack-verification.md 3절"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "used_by": "guides/pstack-verification.md 3절"
+    },
+    {
+      "path": "agents/poteto-agent.md",
+      "used_by": "패키지를 만드는 쪽의 토큰 집계(역할 분류 「개발」)"
+    },
+    {
+      "path": "docs/harness/claude-code.md",
+      "used_by": "rules/pstack-models.md 의 자리와 값 형식(opus xhigh)"
+    }
+  ],
+  "watched": [
+    {
+      "path": "skills/poteto-mode/SKILL.md",
+      "why": "rules/pstack-verification.md 5절(스킬을 Read 로 여는 법), guides/pstack-verification.md 5절(Subagents 절), rules/pstack-korean.md(Writing the reply 절)",
+      "sha256": "9bc98a59e5c963fd03e969c0e6efcf1a29039286d131930ff4d2c605df1aa042"
+    },
+    {
+      "path": "skills/interrogate/SKILL.md",
+      "why": "guides/pstack-verification.md 3절(언제 몇 번 돌리는지, 실행으로 증명된 결함만 남긴다는 기준)",
+      "sha256": "41358b680e1d585ee35f2b58d93e11eda8c02e3f1c5f5b50c565a173d8e37eed"
+    },
+    {
+      "path": "skills/swarm/SKILL.md",
+      "why": "guides/pstack-verification.md 2절(관문 검증자의 모델과 보고 방식)",
+      "sha256": "dd30f8ab9c4cce8beb1db6b00f35ab3f3ce4eb14da63792cfd6d72e18236b58f"
+    },
+    {
+      "path": "skills/setup-pstack/SKILL.md",
+      "why": "policy/agent-roles.json 의 pstack 칸과 pstack_header, helpers/agent_policy.py 의 render_pstack(rules/pstack-models.md 의 형식)",
+      "sha256": "a63db2974dde5232512756d4a237dc009c4759294ee419a72eb8516fcc8eb5a6"
+    },
+    {
+      "path": "skills/unslop/SKILL.md",
+      "why": "rules/pstack-korean.md(엠대시와 문장 중간 콜론 금지를 한국어에도 적용)",
+      "sha256": "2b823fd069e031c1420180be8e0d4f5e2fd25bf2c428049e5c835c59a489b5e0"
+    },
+    {
+      "path": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "why": "guides/pstack-verification.md 1절(단위마다의 확인을 단위 확인으로 채움)",
+      "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1"
+    },
+    {
+      "path": "skills/poteto-mode/worker.md",
+      "why": "rules/agent-roles.md 와 rules/korean-document.md 「점검 담당을 띄우는 글」(담당 지시문의 첫 줄을 이 파일을 읽으라는 줄로 두고, 역할 줄과 글 종류 줄을 그다음에 둠)",
+      "sha256": "d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/feature.md",
+      "why": "guides/pstack-verification.md 3절(설계가 논쟁적일 때만 돌리는 interrogate 를 관문에서 늘 한 번 돌리게 바꿈)",
+      "sha256": "beb7b527049eab12052deac8a32e6ee7f6cf26e7ebffb3c3f5d6cead1ec7df7e"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/bug-fix.md",
+      "why": "guides/pstack-verification.md 3절(Opening a PR 앞에 interrogate 를 더함)",
+      "sha256": "eef68686ea0128d36979c39ce88f5cd5c248eb4e58f1ca3229692b9902961170"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/refactoring.md",
+      "why": "guides/pstack-verification.md 3절(Opening a PR 앞에 interrogate 를 더함)",
+      "sha256": "f11ff3c3ff0ea09d3ce2db0a3c11be3a3c11c279c04b83324723d0e0f984755b"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/perf-issue.md",
+      "why": "guides/pstack-verification.md 3절(Opening a PR 앞에 interrogate 를 더함)",
+      "sha256": "0eb3130e34798cdc0971eb1b3582856cb81023ccab0abeb64301458660be15a1"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "why": "rules/pstack-verification.md 1절(PR 을 열기 직전을 관문으로 씀)",
+      "sha256": "a14cf04833cd6a3eb899fb8814759c937294d0faa3da1ef09d568f45002026b4"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "why": "rules/pstack-verification.md 1절(4단계의 code-ready head 를 관문으로 씀), guides/pstack-verification.md 2절(관문 뒤에 다시 고쳤을 때 4단계의 기준을 따름)",
+      "sha256": "2a8856b7e11590f6faba87c11520e0a20f46c78dbfdaac5eceab48ea308bf787"
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/shipping.md",
+      "why": "rules/pstack-verification.md 1절(같은 결과에 관문을 두 번 두지 않음. 이 플레이북의 1단계가 PR 마다 새 검증자를 띄움)",
+      "sha256": "486a6211859eeacfc9a85c7a9d2632b7dddecad189a6b2551212ef274ef1d85c"
+    },
+    {
+      "path": "agents/poteto-agent.md",
+      "why": "hooks/agent-role-policy.mjs(역할 줄도 model 도 없는 pstack 담당 호출을 막아, 담당 정의의 model 줄이 쓰이지 않게 함)",
+      "sha256": "369065b46c217a5898cb1a400652c3399449252f4d5dbf8937eb8d4922d3cf6b"
+    },
+    {
+      "path": "agents/comment-sicko.md",
+      "why": "hooks/agent-role-policy.mjs(역할 줄도 model 도 없는 pstack 담당 호출을 막아, 담당 정의의 model 줄이 쓰이지 않게 함)",
+      "sha256": "0fb37221ab2a9159714d38f1528898e82b9758b5750f244bbe2e575bb593a1de"
+    },
+    {
+      "path": "docs/harness/claude-code.md",
+      "why": "rules/pstack-verification.md 5절(Skill 도구 대신 Read), rules/pstack-models.md 의 자리와 값 형식, policy/agent-roles.json 의 pstack_type_prefix",
+      "sha256": "289a9127a3597d7b3fbbe10c40aea4aea3f15cd5361a75be43806a07b96f634f"
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+{
+ "dirs": [
+  ".",
+  "guides",
+  "helpers",
+  "hooks",
+  "policy",
+  "rules",
+  "skills",
+  "skills/grill-me",
+  "skills/grill-me/agents",
+  "skills/grilling",
+  "skills/grilling/agents",
+  "skills/handoff",
+  "skills/korean-draft-polish",
+  "skills/korean-draft-polish/references",
+  "skills/korean-draft-polish/scripts"
+ ],
+ "files": {
+  "guides/agent-roles.md": {
+   "origin": "created",
+   "sha256": "95328acdf17bcbc093741bd0ef1e14365c5c1e57cc6c7551404c961f67bef3e8"
+  },
+  "guides/devkit.md": {
+   "origin": "created",
+   "sha256": "016f168b07a84472e328e783892fc53aeadebde26516965c7e06179cd41c4127"
+  },
+  "guides/handoff.md": {
+   "origin": "created",
+   "sha256": "4f7b264dc5dfaed9ff8ede91fbe023158047ed044f1fa9a1600bbff60258818d"
+  },
+  "guides/instruction-scope.md": {
+   "origin": "created",
+   "sha256": "2f386e2c9e671c1c936e66279d3fb6133f20125fc6d477b4014846e47594b3d1"
+  },
+  "guides/interview.md": {
+   "origin": "created",
+   "sha256": "c8a50a09824c69675e6a45575744ea5e70be79bd730304fea939eca1c9d994a8"
+  },
+  "guides/korean-document.md": {
+   "origin": "created",
+   "sha256": "f964196b8f0ef8c22fcfe84d27838fa85a8c58faf0fdc3f314b7bbf114fd633c"
+  },
+  "guides/pstack-prompt.md": {
+   "origin": "created",
+   "sha256": "881625ec29b168798c38bb5554263dfa2897e65f39c8912955b355b9a9778f07"
+  },
+  "guides/pstack-verification.md": {
+   "origin": "created",
+   "sha256": "16cd04a3882affaf7543cb6d72b0a5fc29816f800b2cf13deedb4613a8a525ae"
+  },
+  "helpers/agent_policy.py": {
+   "origin": "created",
+   "sha256": "216c5d501fb4008d2c90a78d33cac1330d6637e925278dab734bf43e2a714c32"
+  },
+  "helpers/devkit.py": {
+   "origin": "created",
+   "sha256": "7c9c62f1fbb211be4b5972391dfe0bf7f226e3ed4a1442047d18b54e7d165175"
+  },
+  "helpers/handoff_tidy.py": {
+   "origin": "created",
+   "sha256": "52d6ed0f24c33e9daf0a868d274dd6c6fc63dacff7750fa409e1bce32a6659cf"
+  },
+  "helpers/pstack_prompt_check.py": {
+   "origin": "created",
+   "sha256": "f92ea9255dbe598181ebe02493ac4e1543d29048510d057c8da0a8c128bfe897"
+  },
+  "helpers/statusline-combo.mjs": {
+   "origin": "created",
+   "sha256": "4c030ab99879e8629a5858d6507059cd9028301338d8da4926baad7bbb7d5c6a"
+  },
+  "helpers/statusline-main.mjs": {
+   "origin": "created",
+   "sha256": "67f2ac4db77177859133506dab473ca30ed847dfb56549af3de8a75c8f37baff"
+  },
+  "helpers/statusline-progress.mjs": {
+   "origin": "created",
+   "sha256": "cb6773ece5578c48a378c3f4f07f3f29f2d93fc0ed888bed9c42fe18fe00940b"
+  },
+  "hooks/agent-role-policy.mjs": {
+   "origin": "created",
+   "sha256": "ba618e4980679f6d4b6dc81e1e5e193e89e4f338fb6f869beae0d6240b86ffa0"
+  },
+  "hooks/agent-spawn-guard.mjs": {
+   "origin": "created",
+   "sha256": "16cd675b2785c897edc01406630f3763d05b50a491ac62f8a58b6ee2b40e0f2c"
+  },
+  "hooks/ask-guard.mjs": {
+   "origin": "created",
+   "sha256": "17fcf66e51280f731dd121fa728ad617c1bae693d5c331c15391afa73d29ef38"
+  },
+  "hooks/bash-guard.mjs": {
+   "origin": "created",
+   "sha256": "d561e5aad39412cb8d13419a3574d772e5a4388d9772208f35ccc2e2f9e609e5"
+  },
+  "hooks/bash-guard.sh": {
+   "origin": "created",
+   "sha256": "d13081bf5c505f933cc02e9ebb883af1f4d86b80a14c72e8100b67ffd120f91b"
+  },
+  "hooks/claude-dir-check.mjs": {
+   "origin": "created",
+   "sha256": "2b11f751db19be3906e13141e1ed380a7495a5dcc702be03d2f5531c5951f4ce"
+  },
+  "hooks/claude-dir-guard.mjs": {
+   "origin": "created",
+   "sha256": "ff3de61103a4171f7527e8653b0f8c582076281e5d77872129a1dd41ee4b2f1a"
+  },
+  "hooks/compact-recall.mjs": {
+   "origin": "created",
+   "sha256": "19871004386af932356edc4659254058055e5d2eed0c02454f9da73b4cf77686"
+  },
+  "hooks/kdp-scope-guard.mjs": {
+   "origin": "created",
+   "sha256": "38f0f167cbb8893b28fba458d48f4b10328f1619cc27c5017ae4879f423815f1"
+  },
+  "hooks/new-version-check.mjs": {
+   "origin": "created",
+   "sha256": "afa9a4456b8c8f328c6ac6a3c1886cc97f927e80afcb43fc20269fb55937e00a"
+  },
+  "hooks/pstack-version-check.mjs": {
+   "origin": "created",
+   "sha256": "400b71e2472197d7f2fc3be0b4b7fcdd2522f9c7257ad4412169d68c69293f14"
+  },
+  "hooks/rule-copy-check.mjs": {
+   "origin": "created",
+   "sha256": "defb938de2722e0fcc0b8ba0815980898475365fea8daf827446fa401d7b300b"
+  },
+  "hooks/shell-read.mjs": {
+   "origin": "created",
+   "sha256": "70f3cb73f6b47eae2c2cf52b7169dc384ed4c01163a303b1355161d787385580"
+  },
+  "hooks/subagent-reply-size.mjs": {
+   "origin": "created",
+   "sha256": "424bb51e4fe690e1e036ca76025cccf4435f68fc0223700273ef359afd0c83df"
+  },
+  "hooks/taskstop-finish.mjs": {
+   "origin": "created",
+   "sha256": "ba3bedbd5d9b028a9a18cb705afa86a425982548977e961600ef0f6c8a2217e9"
+  },
+  "policy/agent-roles.json": {
+   "origin": "created",
+   "sha256": "bebf743557f4ebb24b70e2423ad11ea49fec90cdd61b23937813dd5e8852a7b8"
+  },
+  "policy/pstack-baseline.json": {
+   "origin": "created",
+   "sha256": "59ab7e9093220c49f6b9a0a2844df75dab4dc264d96aa3c40ced6d83c1e56557"
+  },
+  "rules/agent-roles.md": {
+   "origin": "created",
+   "sha256": "35898cbe72203616e3a80ee97967d841c325e7f20c966ab7d887ffa3bfe0966e"
+  },
+  "rules/devkit.md": {
+   "origin": "created",
+   "sha256": "b8076ce7c2c136f665c78f7bc68d34493439b9b180a6181df68bc0d5357c5224"
+  },
+  "rules/git-commit.md": {
+   "origin": "created",
+   "sha256": "f27f00ecfd3e2ae47d45104e2367a1d3e6649987eb9c328dbcfda6d80fe81502"
+  },
+  "rules/handoff.md": {
+   "origin": "created",
+   "sha256": "a0bfe5d30bada9e0963a57278a9a02f17d5b2a57549787d815244cde0a440f39"
+  },
+  "rules/instruction-scope.md": {
+   "origin": "created",
+   "sha256": "4ec041f64bc02da0387bf2d78cb76c88c51ec9197e504e0a260296ad725e7879"
+  },
+  "rules/interview.md": {
+   "origin": "created",
+   "sha256": "4ff7c716121c855a0eb78729a8b565273ededd84a332d7df540aa852c9b64a23"
+  },
+  "rules/korean-document.md": {
+   "origin": "created",
+   "sha256": "5175d59c817a9681fda922d89b59d33f08d8c453cd8633f94e189f49232ad442"
+  },
+  "rules/pstack-korean.md": {
+   "origin": "created",
+   "sha256": "ec7b32c8af43eeaf3c5ff1a42f9287784903fff396760a448eebdf9cf46c3233"
+  },
+  "rules/pstack-models.md": {
+   "origin": "created",
+   "sha256": "e63775f5f99f99f0a1d0b5c85928294a31310165b53e4811b89fca6a4e91439d"
+  },
+  "rules/pstack-prompt.md": {
+   "origin": "created",
+   "sha256": "5521940c72c82d7320f0cd75aa2833da3102d4c289624d6e49e0726ca40dd327"
+  },
+  "rules/pstack-verification.md": {
+   "origin": "created",
+   "sha256": "fccd4e1ce7a8ac3046e0b281581b6138a58d6676ffb2d16ef6f2d44f93666fb4"
+  },
+  "skills/grill-me/SKILL.md": {
+   "origin": "created",
+   "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+  },
+  "skills/grill-me/agents/openai.yaml": {
+   "origin": "created",
+   "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b"
+  },
+  "skills/grilling/SKILL.md": {
+   "origin": "created",
+   "sha256": "befdff1e27a1dfe2a294d5871169ac1afe16d983911daa4f32627514a48c1e15"
+  },
+  "skills/grilling/agents/openai.yaml": {
+   "origin": "created",
+   "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b"
+  },
+  "skills/handoff/SKILL.md": {
+   "origin": "created",
+   "sha256": "ceee33c281ae1aabce92cddc1c39128c190ae7316063d010332c6deecc5cfc37"
+  },
+  "skills/korean-draft-polish/SKILL.md": {
+   "origin": "created",
+   "sha256": "dea1929f2c5126ead34969da2139189ba0f7102beb990db47c4e5c1237f48c35"
+  },
+  "skills/korean-draft-polish/references/규범-요약.md": {
+   "origin": "created",
+   "sha256": "fa65ef53640d086f1f5b331d768d2076322244af68e5b9b3c7bb5043cc27336d"
+  },
+  "skills/korean-draft-polish/references/낱말-목록.md": {
+   "origin": "created",
+   "sha256": "8a6ef5bf308fd0aa5c3682ec96df4fb97eccfc0d2d57dbf55766fb6217d40c03"
+  },
+  "skills/korean-draft-polish/references/로마자-표기-일람.md": {
+   "origin": "created",
+   "sha256": "1b08106a01cc846e33fa42a5c022e4a5e9e033472591ede5c27144c6d94648a5"
+  },
+  "skills/korean-draft-polish/references/로마자-표기.md": {
+   "origin": "created",
+   "sha256": "f0fc6e159fcd6d5b1b294988217ca19b9d5b53de448a8a6818f94d1648385a2a"
+  },
+  "skills/korean-draft-polish/references/맞춤법-표준어.md": {
+   "origin": "created",
+   "sha256": "9ffb37ecca6f99ea264dbd31180b12a0b737374bbf095481e5f3e46f5e931108"
+  },
+  "skills/korean-draft-polish/references/문장-부호.md": {
+   "origin": "created",
+   "sha256": "cb01fa0929fd31f9647eb51d43d6cc4359291fbbe765f8faa0d636725822b762"
+  },
+  "skills/korean-draft-polish/references/외래어-표기-표.md": {
+   "origin": "created",
+   "sha256": "3b36f2b4cf6f9f2e1e139fd904920edd3e1330d0e00ab6c4dbc6536c8649b40b"
+  },
+  "skills/korean-draft-polish/references/외래어-표기.md": {
+   "origin": "created",
+   "sha256": "73309bf3b95e61bb7453c372fe1624173efadc42bb2bb1410751fd0f29c22db5"
+  },
+  "skills/korean-draft-polish/references/점검-기준.md": {
+   "origin": "created",
+   "sha256": "a2eb34ec79158dafd5e0888c83400bf0246b0dbf4139ffad41ece063ff526316"
+  },
+  "skills/korean-draft-polish/scripts/kdp_check.py": {
+   "origin": "created",
+   "sha256": "f7c7da9e0d627234383855bff5c3f6aa231ca77e623edfa35af55937f2ff3b4f"
+  },
+  "skills/korean-draft-polish/scripts/rules.tsv": {
+   "origin": "created",
+   "sha256": "d2adda3d50c4a898544ace8860479b19509f735f5bf7c55b20221a55ef8edcda"
+  }
+ },
+ "finished": true,
+ "git": {
+  "backup": null,
+  "before": {},
+  "path": ".gitconfig",
+  "set": {
+   "hook.devkit.command": [
+    "sh -c '[ -f <home>/.claude/helpers/devkit.py ] || exit 0; for p in <python> python3; do \"$p\" -I -c '\"'\"'import sys; sys.exit(sys.version_info < (3, 9))'\"'\"' </dev/null >/dev/null 2>&1 && exec \"$p\" -I <home>/.claude/helpers/devkit.py prepush \"$@\"; done; echo \"[devkit] 파이썬을 찾지 못해 검사하지 않고 올립니다.\" >&2; exit 0' devkit"
+   ],
+   "hook.devkit.event": [
+    "pre-push"
+   ]
+  }
+ },
+ "kept": {},
+ "links": {},
+ "pins": {
+  "marketplaces": [
+   {
+    "name": "cursor-plugins",
+    "ref": "559923e0c8236ab1ca43d0ccf56a634248053548",
+    "url": "https://github.com/cursor/plugins.git"
+   },
+   {
+    "name": "fluent-korean",
+    "ref": "ce8683f0eba8cddb91de4dcd151425ff73e60498",
+    "url": "https://github.com/snflkd/fluent-korean.git"
+   }
+  ],
+  "plugins": [
+   {
+    "id": "pstack@cursor-plugins",
+    "pin": {
+     "commit": "559923e0c8236ab1ca43d0ccf56a634248053548",
+     "version": "0.15.51"
+    }
+   },
+   {
+    "id": "fluent-korean@fluent-korean",
+    "pin": {
+     "commit": "ce8683f0eba8cddb91de4dcd151425ff73e60498",
+     "version": "1.0.0"
+    }
+   },
+   {
+    "id": "context7@claude-plugins-official",
+    "pin": null
+   }
+  ]
+ },
+ "plugins": {
+  "ids": {
+   "context7@claude-plugins-official": true,
+   "fluent-korean@fluent-korean": true,
+   "pstack@cursor-plugins": true
+  },
+  "markets": {
+   "cursor-plugins": [
+    "559923e0c8236ab1ca43d0ccf56a634248053548"
+   ],
+   "fluent-korean": [
+    "ce8683f0eba8cddb91de4dcd151425ff73e60498"
+   ]
+  }
+ },
+ "schema": 1,
+ "settings": {
+  "added": {
+   "created": [
+    "enabledPlugins",
+    "extraKnownMarketplaces",
+    "hooks",
+    "hooks/PostToolUse",
+    "hooks/PreToolUse",
+    "hooks/SessionStart",
+    "hooks/SubagentStop",
+    "permissions",
+    "permissions/allow",
+    "permissions/ask",
+    "permissions/deny"
+   ],
+   "hooks": [
+    {
+     "event": "PostToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/taskstop-finish.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": "TaskStop"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "sh \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/bash-guard.sh\"",
+      "timeout": 60,
+      "type": "command"
+     },
+     "matcher": "Bash|Monitor"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/claude-dir-guard.mjs\"",
+      "timeout": 10,
+      "type": "command"
+     },
+     "matcher": "Edit|Write|NotebookEdit|Bash|Monitor"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/ask-guard.mjs\"",
+      "onFailure": "block",
+      "timeout": 10,
+      "type": "command"
+     },
+     "matcher": "AskUserQuestion"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/subagent-reply-size.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": "SubagentHandback"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/agent-spawn-guard.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": "Agent|SubagentHandback"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/kdp-scope-guard.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": "Agent"
+    },
+    {
+     "event": "PreToolUse",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/agent-role-policy.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": "Agent"
+    },
+    {
+     "event": "SessionStart",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/rule-copy-check.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": ""
+    },
+    {
+     "event": "SessionStart",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/pstack-version-check.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": ""
+    },
+    {
+     "event": "SessionStart",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/new-version-check.mjs\"",
+      "timeout": 10,
+      "type": "command"
+     },
+     "matcher": ""
+    },
+    {
+     "event": "SessionStart",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/claude-dir-check.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": ""
+    },
+    {
+     "event": "SessionStart",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/compact-recall.mjs\"",
+      "type": "command"
+     },
+     "matcher": "compact"
+    },
+    {
+     "event": "SubagentStop",
+     "hook": {
+      "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/subagent-reply-size.mjs\"",
+      "timeout": 5,
+      "type": "command"
+     },
+     "matcher": ""
+    }
+   ],
+   "lists": {
+    "allow": [
+     "Bash(pwd:*)",
+     "Bash(ls:*)",
+     "Bash(cat:*)",
+     "Bash(grep:*)",
+     "Bash(head:*)",
+     "Bash(tail:*)",
+     "Bash(wc:*)",
+     "Bash(which:*)",
+     "Bash(echo:*)",
+     "Bash(date:*)",
+     "Bash(stat:*)",
+     "Bash(tr:*)",
+     "Bash(basename:*)",
+     "Bash(dirname:*)",
+     "Bash(realpath:*)",
+     "Bash(readlink:*)",
+     "Bash(node --version:*)",
+     "Bash(npx --version:*)",
+     "Bash(npx --help:*)",
+     "Bash(claude --version)",
+     "Bash(claude doctor)"
+    ],
+    "ask": [
+     "Bash(git push --force-with-lease:*)",
+     "Bash(gh repo create:*)",
+     "Bash(npx *pstack-development-environment)",
+     "Bash(npx *pstack-development-environment.git)",
+     "Bash(npx *pstack-development-environment#*)",
+     "Bash(npx *pstack-development-environment.git#*)",
+     "Bash(npx *pstack-development-environment* install*)",
+     "Bash(npx *pstack-development-environment* update*)",
+     "Bash(npx *pstack-development-environment* rollback*)",
+     "Bash(npx *pstack-development-environment* remove*)",
+     "Bash(npx *pstack-development-environment* --replace*)",
+     "Bash(npx *pstack-development-environment* --keep*)",
+     "Bash(npx *pstack-development-environment* --install-programs*)",
+     "Bash(npm exec *pstack-development-environment)",
+     "Bash(npm exec *pstack-development-environment.git)",
+     "Bash(npm exec *pstack-development-environment#*)",
+     "Bash(npm exec *pstack-development-environment.git#*)",
+     "Bash(npm exec *pstack-development-environment* install*)",
+     "Bash(npm exec *pstack-development-environment* update*)",
+     "Bash(npm exec *pstack-development-environment* rollback*)",
+     "Bash(npm exec *pstack-development-environment* remove*)",
+     "Bash(npm exec *pstack-development-environment* --replace*)",
+     "Bash(npm exec *pstack-development-environment* --keep*)",
+     "Bash(npm exec *pstack-development-environment* --install-programs*)",
+     "Read(//**/.env)",
+     "Read(//**/.env.*)"
+    ],
+    "deny": [
+     "Bash(sudo:*)",
+     "Bash(dd:*)",
+     "Bash(mkfs*)",
+     "Bash(diskutil eraseDisk:*)",
+     "Bash(diskutil eraseVolume:*)",
+     "Bash(diskutil secureErase:*)",
+     "Bash(diskutil zeroDisk:*)",
+     "Bash(diskutil partitionDisk:*)",
+     "Bash(diskutil apfs deleteContainer:*)",
+     "Bash(diskutil apfs deleteVolume:*)",
+     "Bash(crontab -r)",
+     "Bash(crontab -r:*)",
+     "Bash(chmod 777:*)",
+     "Bash(chmod -R 777:*)",
+     "Bash(chown:*)",
+     "Bash(find * -delete)",
+     "Bash(find * -delete*)",
+     "Bash(find * -exec*)",
+     "Bash(find * -execdir*)",
+     "Bash(git push --force:*)",
+     "Bash(git push -f:*)",
+     "Bash(git stash drop:*)",
+     "Bash(git stash clear:*)",
+     "Bash(git filter-branch:*)",
+     "Bash(git update-ref -d:*)",
+     "Bash(git reflog expire:*)",
+     "Bash(git gc --prune=now:*)",
+     "Bash(npm i -g:*)",
+     "Bash(npm install -g:*)",
+     "Bash(npm i --global:*)",
+     "Bash(npm install --global:*)",
+     "Bash(npm i --location=global:*)",
+     "Bash(npm install --location=global:*)",
+     "Bash(npm uninstall -g:*)",
+     "Bash(npm uninstall --global:*)",
+     "Bash(npm uninstall --location=global:*)",
+     "Bash(npm un -g:*)",
+     "Bash(npm un --global:*)",
+     "Bash(npm un --location=global:*)",
+     "Bash(npm rm -g:*)",
+     "Bash(npm rm --global:*)",
+     "Bash(npm rm --location=global:*)",
+     "Bash(npm r -g:*)",
+     "Bash(npm r --global:*)",
+     "Bash(npm r --location=global:*)",
+     "Bash(npm remove -g:*)",
+     "Bash(npm remove --global:*)",
+     "Bash(npm remove --location=global:*)",
+     "Bash(npm link:*)",
+     "Bash(npm unlink:*)",
+     "Bash(npm publish:*)",
+     "Bash(npm unpublish:*)",
+     "Bash(npm deprecate:*)",
+     "Bash(npm owner:*)",
+     "Bash(npm dist-tag:*)",
+     "Bash(npm login:*)",
+     "Bash(npm logout:*)",
+     "Bash(npm adduser:*)",
+     "Bash(npm access:*)",
+     "Bash(npm token:*)",
+     "Bash(npm config set:*)",
+     "Bash(npm config delete:*)",
+     "Bash(npm set:*)",
+     "Read(//**/.ssh/**)",
+     "Read(//**/id_rsa*)",
+     "Read(//**/id_ed25519*)",
+     "Read(//**/id_dsa*)",
+     "Read(//**/secrets/**)",
+     "Read(//**/*.pem)",
+     "Read(//**/*.key)",
+     "Read(//**/.npmrc)",
+     "Read(//**/.aws/**)",
+     "Read(//**/.gnupg/**)",
+     "Read(//**/.netrc)",
+     "Read(//**/.docker/config.json)",
+     "Read(//**/.kube/**)",
+     "Read(//**/.config/gh/hosts.yml)",
+     "Read(//**/*.p12)",
+     "Read(//**/*.pfx)",
+     "Edit(//**/.ssh/**)",
+     "Edit(//**/id_rsa*)",
+     "Edit(//**/id_ed25519*)",
+     "Edit(//**/id_dsa*)",
+     "Edit(//**/secrets/**)",
+     "Edit(//**/*.pem)",
+     "Edit(//**/*.key)",
+     "Edit(//**/.npmrc)",
+     "Edit(//**/.aws/**)",
+     "Edit(//**/.gnupg/**)",
+     "Edit(//**/.netrc)",
+     "Edit(//**/.docker/config.json)",
+     "Edit(//**/.kube/**)",
+     "Edit(//**/.config/gh/hosts.yml)",
+     "Read(//**/target/**)",
+     "Read(//**/build/**)",
+     "Read(//**/dist/out/**)",
+     "Read(//**/build/out/**)",
+     "Read(//**/obj/**)",
+     "Read(//**/dist-*/**)",
+     "Read(//**/.gradle/**)",
+     "Read(//**/.mvn/**)",
+     "Read(//**/.vite/**)",
+     "Read(//**/.nuxt/**)",
+     "Read(//**/.next/**)",
+     "Read(//**/.turbo/**)",
+     "Read(//**/*.class)",
+     "Read(//**/*.jar)",
+     "Read(//**/*.war)",
+     "Read(//**/*.ear)",
+     "Read(//**/*.exe)",
+     "Read(//**/*.dll)",
+     "Read(//**/*.so)",
+     "Read(//**/*.dylib)",
+     "Read(//**/*.min.js)",
+     "Read(//**/*.min.css)",
+     "Read(//**/chunk-*.js)",
+     "Read(//**/chunk-*.css)",
+     "Read(//**/*.map)",
+     "Read(//**/yarn.lock)",
+     "Read(//**/pnpm-lock.yaml)",
+     "Read(//**/composer.lock)"
+    ]
+   },
+   "values": {
+    "enabledPlugins/context7@claude-plugins-official": true,
+    "enabledPlugins/fluent-korean@fluent-korean": true,
+    "enabledPlugins/pstack@cursor-plugins": true,
+    "extraKnownMarketplaces/cursor-plugins": {
+     "source": {
+      "ref": "559923e0c8236ab1ca43d0ccf56a634248053548",
+      "source": "git",
+      "url": "https://github.com/cursor/plugins.git"
+     }
+    },
+    "extraKnownMarketplaces/fluent-korean": {
+     "source": {
+      "ref": "ce8683f0eba8cddb91de4dcd151425ff73e60498",
+      "source": "git",
+      "url": "https://github.com/snflkd/fluent-korean.git"
+     }
+    },
+    "includeGitInstructions": false,
+    "outputStyle": "fluent-korean:fluent-korean",
+    "statusLine": {
+     "command": "node \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/helpers/statusline-combo.mjs\"",
+     "type": "command"
+    }
+   }
+  },
+  "backup": null
+ },
+ "version": "날짜: 2027-01-01\n내용: 6c50eb6e2ae8\npstack@cursor-plugins: 0.15.51 559923e0c8236ab1ca43d0ccf56a634248053548\n"
+}

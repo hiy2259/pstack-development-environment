@@ -1,0 +1,114 @@
+{
+ "agent_id": "ab001000000000000",
+ "calls": [
+  {
+   "tool_use_id": "toolu_01BookListBookListBook01",
+   "tool_input": {
+    "description": "책 1~20번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-1-20",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook02",
+   "tool_input": {
+    "description": "책 21~40번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-21-40",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook03",
+   "tool_input": {
+    "description": "책 41~60번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-41-60",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook04",
+   "tool_input": {
+    "description": "책 61~80번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-61-80",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook05",
+   "tool_input": {
+    "description": "책 81~100번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-81-100",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook06",
+   "tool_input": {
+    "description": "책 101~120번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-101-120",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook07",
+   "tool_input": {
+    "description": "책 121~140번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-121-140",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook08",
+   "tool_input": {
+    "description": "책 141~160번 확인",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "books-141-160",
+    "model": "opus",
+    "effort": "xhigh",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook09",
+   "tool_input": {
+    "description": "책 소개 글 점검",
+    "subagent_type": "general-purpose",
+    "run_in_background": "true",
+    "prompt": "(줄임)"
+   }
+  },
+  {
+   "tool_use_id": "toolu_01BookListBookListBook10",
+   "tool_input": {
+    "description": "책 소개 글의 낱말 고치기",
+    "subagent_type": "pstack:poteto-agent",
+    "name": "intro-wording",
+    "model": "opus",
+    "effort": "max",
+    "run_in_background": "true",
+    "prompt": "(줄임)"
+   }
+  }
+ ]
+}
