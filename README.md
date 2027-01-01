@@ -12,7 +12,7 @@ macOS 와 Windows(WSL)에서 씁니다. Windows 에서는 PowerShell 이나 Git 
 
 ## 빠른 시작
 
-먼저 아래 명령으로 설치합니다. 무엇이 바뀌는지 보여 주고, 물은 뒤에 바꿉니다.
+먼저 아래 명령으로 설치합니다. npm 이 이 설치기를 내려받아도 되는지 `Ok to proceed? (y)` 로 물으면 엔터를 칩니다. 그다음 설치기가 무엇이 바뀌는지 보여 주고, 물은 뒤에 바꿉니다.
 
 ```bash
 npx github:hiy2259/pstack-development-environment

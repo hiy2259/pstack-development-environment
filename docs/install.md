@@ -28,7 +28,7 @@ Windows 에서는 WSL 의 Ubuntu 를 열고 그 안에 설치한 Node.js 의 `np
 npx github:hiy2259/pstack-development-environment
 ```
 
-먼저 할 일을 보여 줍니다. 처음 설치하는 PC 에서는 이렇게 나옵니다. `…` 은 줄인 곳입니다.
+npm 이 이 설치기를 내려받아도 되는지 `Ok to proceed? (y)` 로 물으면 엔터를 칩니다. 그다음 설치기가 먼저 할 일을 보여 줍니다. 처음 설치하는 PC 에서는 이렇게 나옵니다. `…` 은 줄인 곳입니다.
 
 ```
 설치할 자리: /home/you/.claude
@@ -150,7 +150,7 @@ npx github:hiy2259/pstack-development-environment remove
 
 훅 등록을 `cd "$HOME/.claude/hooks" && sh bash-guard.sh` 처럼 폴더를 옮겨 부르게 고쳤다면, 되돌리기 전에 그 등록을 먼저 지웁니다. 이렇게 나눠 적은 경로는 설치기가 알아보지 못해서, 파일은 지워지고 등록만 남습니다.
 
-Claude Code 가 스스로 만드는 파일(`~/.claude.json`, `~/.claude/plugins/`, `~/.claude/backups/`)은 남습니다.
+Claude Code 가 스스로 만드는 파일과 폴더는 남습니다. `~/.claude.json`, `~/.claude/plugins/`, `~/.claude/backups/` 가 그렇고, PC 에 따라 `~/.claude/cache/`, `~/.claude/downloads/`, `~/.claude/sessions/` 같은 폴더도 남습니다. 설치할 때 대신 설치한 프로그램(Python, Claude Code, git, gh)도 지우지 않습니다.
 
 ## 8. 문제가 생겼을 때
 
