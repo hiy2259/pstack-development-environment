@@ -16,7 +16,7 @@ import os from "node:os";
 import path from "node:path";
 
 const ROOT = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude");
-const COMMAND = "npx github:hiy2259/pstack-development-environment";
+const COMMAND = "npx --allow-git=all github:hiy2259/pstack-development-environment";
 const SHOWN = 10; // 이름을 적을 파일 수. 나머지는 수만 적는다
 
 /** 설치 기록과 다른 파일. 읽지 못한 파일은 없어진 것으로 본다. */

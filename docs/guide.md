@@ -97,8 +97,10 @@ git config --global user.email "you@example.com"
 아래 명령 하나로 설치합니다. 어느 폴더에서 실행해도 됩니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment
+npx --allow-git=all github:hiy2259/pstack-development-environment
 ```
+
+`--allow-git=all` 은 npm 이 GitHub 주소에서 설치기를 받도록 이 명령 한 번만 허락하는 옵션입니다. 빼고 실행하면 npm 12 부터는 `EALLOWGIT` 오류로 멈춥니다. 뒤에 나오는 명령에도 모두 붙어 있습니다.
 
 설치하는 동안 나올 수 있는 물음은 네 가지입니다. 해당하는 것만 나옵니다.
 
@@ -117,9 +119,9 @@ npx github:hiy2259/pstack-development-environment
 설치를 마쳤습니다. 새로 여는 Claude Code 세션부터 적용됩니다.
 
 다음에 할 일
-  1. 개발할 프로젝트를 설정합니다: npx github:hiy2259/pstack-development-environment add <폴더>
+  1. 개발할 프로젝트를 설정합니다: npx --allow-git=all github:hiy2259/pstack-development-environment add <폴더>
   2. 그 폴더에서 claude 를 열고, 만들고 싶은 것을 그대로 말합니다. 예: 「로그인 화면을 만들어 줘」
-설치한 훅이 막는지 확인하려면: npx github:hiy2259/pstack-development-environment verify
+설치한 훅이 막는지 확인하려면: npx --allow-git=all github:hiy2259/pstack-development-environment verify
 ```
 
 그 아래에 「직접 할 일이 남았습니다」가 나오면 함께 나온 명령을 실행합니다. 흔한 것은 두 가지입니다.
@@ -134,7 +136,7 @@ npx github:hiy2259/pstack-development-environment
 이제 잘 설치됐는지 확인합니다. 마지막 줄이 `실패 0` 으로 끝나면 됩니다. 실패가 있으면 12절을 봅니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment verify
+npx --allow-git=all github:hiy2259/pstack-development-environment verify
 ```
 
 Claude Code 를 처음 쓰는 PC 라면 `claude` 를 한 번 실행해 로그인합니다. 설치가 도중에 끊겼거나 빠진 것이 있으면 설치 명령을 다시 실행합니다. 설치기가 남은 일만 이어서 합니다. 마지막 `context7` 단계에서 멈췄으면 11절을 봅니다.
@@ -150,7 +152,7 @@ Claude Code 를 처음 쓰는 PC 라면 `claude` 를 한 번 실행해 로그인
 `my-app` 을 원하는 폴더 이름으로 바꿔 실행합니다. 폴더가 없으면 만들어 줍니다. 뒤에 나오는 명령에서도 `my-app` 을 같은 이름으로 바꿉니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment add ~/my-app
+npx --allow-git=all github:hiy2259/pstack-development-environment add ~/my-app
 ```
 
 | 물음 | 고르는 방법 |
@@ -169,7 +171,7 @@ npx github:hiy2259/pstack-development-environment add ~/my-app
 
 ```bash
 cd ~/old-app
-npx github:hiy2259/pstack-development-environment add .
+npx --allow-git=all github:hiy2259/pstack-development-environment add .
 ```
 
 공개할지와 PR 까지 열지를 묻고, 마지막에 진행할지 묻습니다. 코드와 설정 파일은 바꾸지 않고 `design-canon/README.md` 하나를 더합니다. 이 파일은 커밋하지 않고 둡니다. 공개하지 않는 저장소라면 읽어 보고 직접 커밋하거나 Claude 에게 「정본을 커밋해 줘」라고 말합니다. 공개하는 저장소라면 그대로 둡니다.
@@ -272,7 +274,7 @@ python3 ~/.claude/helpers/devkit.py pr on
 새 버전이 나오면 Claude Code 를 열 때 하루에 한 번 알려 줍니다. 저절로 바뀌지는 않습니다. 알림을 보면 열려 있는 Claude Code 를 모두 닫고 터미널에서 아래 명령을 실행합니다. 훅은 열려 있는 세션에서도 바로 바뀌어, 하던 일이 막힐 수 있기 때문입니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment update
+npx --allow-git=all github:hiy2259/pstack-development-environment update
 ```
 
 바뀔 것을 보여 주고 「이대로 업데이트할까요?」라고 물으면 엔터를 칩니다. 설치한 뒤에 직접 고친 파일이 새 버전과 겹치면 설치할 때처럼 어느 쪽을 쓸지 고릅니다. 이때 새 파일을 고르면 고친 내용은 `~/.claude/.devkit-setup/backups/` 에 사본으로만 남습니다. 아래의 `rollback` 으로는 돌아오지만, 개발 환경을 지울 때는 돌아오지 않습니다.
@@ -280,7 +282,7 @@ npx github:hiy2259/pstack-development-environment update
 업데이트한 뒤에 Claude 가 평소와 다르게 움직이면 바로 앞 버전으로 되돌리고, 이 개발 환경 저장소의 관리자에게 알립니다. 이때도 열려 있는 Claude Code 를 먼저 모두 닫습니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment rollback
+npx --allow-git=all github:hiy2259/pstack-development-environment rollback
 ```
 
 - 되돌릴 수 있는 것은 바로 앞 버전 하나입니다.
@@ -293,12 +295,12 @@ npx github:hiy2259/pstack-development-environment rollback
 
 | 하려는 일 | 명령 |
 |---|---|
-| 설치한 버전, 새 버전, 빠진 프로그램 보기 | `npx github:hiy2259/pstack-development-environment status` |
-| 프로젝트의 검사 명령과, 개발이 끝났을 때 Claude 가 하는 일까지 보기 | `npx github:hiy2259/pstack-development-environment status ~/my-app` |
-| 그 프로젝트에서 올릴 때의 검사 끄기 | `npx github:hiy2259/pstack-development-environment off ~/my-app` |
-| 그 프로젝트의 검사 모두 끄기 | `npx github:hiy2259/pstack-development-environment off --all ~/my-app` |
-| 껐던 검사 다시 켜기 | `npx github:hiy2259/pstack-development-environment on ~/my-app` |
-| 개발 환경 지우기 | `npx github:hiy2259/pstack-development-environment remove` |
+| 설치한 버전, 새 버전, 빠진 프로그램 보기 | `npx --allow-git=all github:hiy2259/pstack-development-environment status` |
+| 프로젝트의 검사 명령과, 개발이 끝났을 때 Claude 가 하는 일까지 보기 | `npx --allow-git=all github:hiy2259/pstack-development-environment status ~/my-app` |
+| 그 프로젝트에서 올릴 때의 검사 끄기 | `npx --allow-git=all github:hiy2259/pstack-development-environment off ~/my-app` |
+| 그 프로젝트의 검사 모두 끄기 | `npx --allow-git=all github:hiy2259/pstack-development-environment off --all ~/my-app` |
+| 껐던 검사 다시 켜기 | `npx --allow-git=all github:hiy2259/pstack-development-environment on ~/my-app` |
+| 개발 환경 지우기 | `npx --allow-git=all github:hiy2259/pstack-development-environment remove` |
 
 `off` 는 올릴 때의 검사만 끕니다. Claude 가 개발을 마치고 실행하는 검사(`devkit.py check`)는 그대로 실행됩니다.
 
@@ -414,7 +416,7 @@ claude plugin disable context7@claude-plugins-official
 
 ```bash
 claude plugin marketplace add anthropics/claude-plugins-official
-npx github:hiy2259/pstack-development-environment
+npx --allow-git=all github:hiy2259/pstack-development-environment
 ```
 
 ## 12. 막혔을 때

@@ -57,7 +57,7 @@ test("버전이 다르면 사용자와 모델에게 두 버전과 다시 설치�
     assert.match(text, /새 버전을 받아 다시 설치하거나/);
     assert.match(text, /관리자에게/);
   }
-  assert.match(out.systemMessage, /npx github:hiy2259\/pstack-development-environment/);
+  assert.match(out.systemMessage, /npx --allow-git=all github:hiy2259\/pstack-development-environment/);
   assert.match(ctx, /규칙과 설정은 고치지 말고 사용자에게 알리기만 합니다/);
 });
 

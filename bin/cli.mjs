@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// `npx github:hiy2259/pstack-development-environment` 의 입구. 운영체제와 미리 필요한 프로그램을 보고, 인자를 그대로 install.py 에 넘긴다.
+// `npx --allow-git=all github:hiy2259/pstack-development-environment` 의 입구. 운영체제와 미리 필요한 프로그램을 보고, 인자를 그대로 install.py 에 넘긴다.
 // 명령과 옵션은 install.py 가 정한다. 여기서 읽는 옵션은 --install-programs 하나다. 다른 패키지는 쓰지 않는다.
 import { spawn, spawnSync } from 'node:child_process';
 import { accessSync, constants as files, readFileSync, readSync, statSync } from 'node:fs';

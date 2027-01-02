@@ -41,7 +41,7 @@ from pathlib import Path
 from typing import Any, Callable, Collection, Iterable
 
 PACKAGE = Path(__file__).resolve().parent
-COMMAND = "npx github:hiy2259/pstack-development-environment"
+COMMAND = "npx --allow-git=all github:hiy2259/pstack-development-environment"
 STORE = ".devkit-setup"
 TEMP_MARK = ".devkit-setup-"
 SCHEMA = 1

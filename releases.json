@@ -1,5 +1,14 @@
 [
   {
+    "content": "6cc95ec3f9f8",
+    "date": "2027-01-02",
+    "changes": [
+      "안내하는 명령에 --allow-git=all 을 붙여, npm 12 에서 EALLOWGIT 오류로 멈추던 문제를 고쳤습니다.",
+      "npm 12 이상에서는 이번 업데이트 명령도 npx 바로 뒤에 --allow-git=all 을 붙여 실행합니다."
+    ],
+    "required": false
+  },
+  {
     "content": "6c50eb6e2ae8",
     "date": "2027-01-01",
     "changes": [

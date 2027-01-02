@@ -1,6 +1,6 @@
 {
   "name": "pstack-development-environment",
-  "version": "2027.1.1",
+  "version": "2027.1.2",
   "private": true,
   "description": "Claude Code 개발 환경을 설치하고 프로젝트를 설정하는 콘솔 설치기",
   "license": "MIT",

@@ -66,7 +66,7 @@ test("새 버전이 있으면 바뀐 내용과 받는 명령을 사용자와 모
   assert.equal(out.hookSpecificOutput.hookEventName, "SessionStart");
   for (const text of [out.systemMessage, out.hookSpecificOutput.additionalContext]) {
     assert.match(text, /새 버전이 있습니다\(2027-01-05\)\. 바뀐 내용: 질문 규칙을 짧게 줄임 \/ 상태줄의 오류를 고침/);
-    assert.match(text, /npx github:hiy2259\/pstack-development-environment update/);
+    assert.match(text, /npx --allow-git=all github:hiy2259\/pstack-development-environment update/);
   }
   assert.match(out.systemMessage, /세션을 닫고/);
   assert.match(out.hookSpecificOutput.additionalContext, /스스로 실행하지 않는다/);

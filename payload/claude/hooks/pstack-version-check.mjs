@@ -48,7 +48,7 @@ function main() {
   }
   if (!found) return;
   process.stdout.write(JSON.stringify({
-    systemMessage: `${found} 새 버전을 받아 다시 설치하거나(npx github:hiy2259/pstack-development-environment) 패키지 관리자에게 알립니다.`,
+    systemMessage: `${found} 새 버전을 받아 다시 설치하거나(npx --allow-git=all github:hiy2259/pstack-development-environment) 패키지 관리자에게 알립니다.`,
     hookSpecificOutput: {
       hookEventName: "SessionStart",
       additionalContext: [

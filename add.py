@@ -30,7 +30,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "payload/claude/helpers"))
 import devkit  # noqa: E402
 
-COMMAND = "npx github:hiy2259/pstack-development-environment"
+COMMAND = "npx --allow-git=all github:hiy2259/pstack-development-environment"
 # 설치한 검사 도구. 설정 폴더는 install.py 의 Place.find 와 같은 방법으로 정한다. 상대 경로일 수 있어 look 이 폴더를 옮기기 전인 여기서 정한다
 INSTALLED = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude").expanduser().absolute() / "helpers/devkit.py"
 CANON, BODY, HANDOFF, IGNORE_FILE = devkit.CANON, devkit.BODY, ".handoff", ".gitignore"

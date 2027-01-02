@@ -25,8 +25,10 @@ Windows 에서는 WSL 의 Ubuntu 를 열고 그 안에 설치한 Node.js 의 `np
 ## 2. 설치
 
 ```bash
-npx github:hiy2259/pstack-development-environment
+npx --allow-git=all github:hiy2259/pstack-development-environment
 ```
+
+명령의 `--allow-git=all` 은 npm 이 GitHub 주소에서 설치기를 받도록 이 명령 한 번만 허락하는 옵션입니다. npm 12 부터는 git 주소에서 받는 일이 기본으로 막혀 있어서, 이 옵션을 빼면 `npm error code EALLOWGIT` 로 멈춥니다. PC 의 npm 설정은 바뀌지 않습니다. npm 11 의 일부 버전은 `Unknown cli config "--allow-git"` 이라는 경고를 한 줄 내지만 설치는 그대로 됩니다.
 
 npm 이 이 설치기를 내려받아도 되는지 `Ok to proceed? (y)` 로 물으면 엔터를 칩니다. 그다음 설치기가 먼저 할 일을 보여 줍니다. 처음 설치하는 PC 에서는 이렇게 나옵니다. `…` 은 줄인 곳입니다.
 
@@ -45,10 +47,10 @@ settings.json: 값 statusLine, outputStyle, … / 훅 +14개 / 권한 allow +21,
 이대로 설치할까요? [Y/n]
 ```
 
-엔터를 치면 설치합니다. 파일의 이름까지 모두 보려면 `npx github:hiy2259/pstack-development-environment plan` 을 실행합니다. 설치를 마쳤으면 훅이 동작하는지 확인합니다.
+엔터를 치면 설치합니다. 파일의 이름까지 모두 보려면 `npx --allow-git=all github:hiy2259/pstack-development-environment plan` 을 실행합니다. 설치를 마쳤으면 훅이 동작하는지 확인합니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment verify
+npx --allow-git=all github:hiy2259/pstack-development-environment verify
 ```
 
 `verify` 는 훅마다 막아야 하는 입력과 지나가야 하는 입력을 하나씩 넣어 봅니다. 마지막 줄이 `실패 0` 으로 끝나면 잘 설치된 것입니다. 설치한 내용은 새로 여는 Claude Code 세션부터 모두 적용됩니다.
@@ -69,7 +71,7 @@ npx github:hiy2259/pstack-development-environment verify
 이때는 파일마다 하나를 골라 명령 뒤에 적습니다. 여러 개면 이어서 적고, 폴더를 적으면 그 아래 파일 모두에 적용됩니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment --replace rules/git-commit.md --keep skills/handoff
+npx --allow-git=all github:hiy2259/pstack-development-environment --replace rules/git-commit.md --keep skills/handoff
 ```
 
 - `--replace` 는 새 파일로 바꿉니다. 내 파일의 사본은 `~/.claude/.devkit-setup/backups/` 에 남습니다. 처음 설치할 때 덮어쓴 파일은 되돌리면 원래대로 돌아옵니다.
@@ -117,12 +119,12 @@ git 명령의 기록은 모두 `~/.claude-trash/logs/discard-backups.log` 에 �
 ## 6. 새 버전 받기
 
 ```bash
-npx github:hiy2259/pstack-development-environment update
+npx --allow-git=all github:hiy2259/pstack-development-environment update
 ```
 
-새 버전이 나오면 Claude Code 를 열 때 하루에 한 번 알림이 나옵니다. 스스로 업데이트하지는 않으므로, 열려 있는 Claude Code 세션을 모두 닫고 터미널에서 위 명령을 실행합니다. 지금 설치한 버전과 새 버전이 있는지는 `npx github:hiy2259/pstack-development-environment status` 로 봅니다.
+새 버전이 나오면 Claude Code 를 열 때 하루에 한 번 알림이 나옵니다. 스스로 업데이트하지는 않으므로, 열려 있는 Claude Code 세션을 모두 닫고 터미널에서 위 명령을 실행합니다. 지금 설치한 버전과 새 버전이 있는지는 `npx --allow-git=all github:hiy2259/pstack-development-environment status` 로 봅니다.
 
-업데이트한 뒤에 문제가 있으면 `npx github:hiy2259/pstack-development-environment rollback` 으로 바로 앞 버전으로 되돌립니다. 파일, 설정, 플러그인이 업데이트하기 전과 같아집니다. 업데이트한 뒤에 내가 고친 파일은 그대로 두고 알려 줍니다.
+업데이트한 뒤에 문제가 있으면 `npx --allow-git=all github:hiy2259/pstack-development-environment rollback` 으로 바로 앞 버전으로 되돌립니다. 파일, 설정, 플러그인이 업데이트하기 전과 같아집니다. 업데이트한 뒤에 내가 고친 파일은 그대로 두고 알려 줍니다.
 
 - 새 버전이 있는지 확인할 때는 GitHub 에서 공개된 파일 하나를 읽기만 합니다. 내 PC 나 나를 알 수 있는 값은 보내지 않습니다.
 - 설치한 뒤에 내가 고친 파일은 덮어쓰지 않습니다. 3절처럼 어느 쪽을 쓸지 고르게 합니다. 이때 새 파일을 고르면 고친 내용은 `~/.claude/.devkit-setup/backups/` 에만 남습니다. `rollback` 하면 제자리로 돌아오지만 7절의 `remove` 로는 돌아오지 않으므로, 필요하면 직접 꺼냅니다.
@@ -133,7 +135,7 @@ npx github:hiy2259/pstack-development-environment update
 ## 7. 되돌리기
 
 ```bash
-npx github:hiy2259/pstack-development-environment remove
+npx --allow-git=all github:hiy2259/pstack-development-environment remove
 ```
 
 설치기가 더한 파일, 설정값, 플러그인, git 전역 설정의 등록을 지우고, 처음 설치할 때 덮어쓴 내 파일을 원래대로 되돌립니다. 아래의 것은 지우지 않습니다.
@@ -159,6 +161,7 @@ Claude Code 가 스스로 만드는 파일과 폴더는 남습니다. `~/.claude
 | 「미리 필요한 프로그램 가운데 없거나 버전이 낮은 것이 있습니다」 | 함께 나온 명령을 실행하고 다시 실행합니다. 그래도 같으면 터미널을 새로 엽니다. |
 | `claude update` 를 실행해도 Claude Code 의 버전이 낮음 | Homebrew 나 apt 로 설치한 Claude Code 는 `claude update` 로 올라가지 않습니다. macOS 에서는 `brew upgrade claude-code`, Ubuntu 에서는 `sudo apt update && sudo apt upgrade claude-code` 를 실행합니다. 그래도 2.1.353 보다 낮으면 `brew uninstall --cask claude-code` 나 `sudo apt remove claude-code` 로 지우고 `curl -fsSL https://claude.ai/install.sh \| bash` 로 다시 설치합니다. Homebrew 와 apt 에는 새 버전이 일주일쯤 늦게 나옵니다. |
 | `npm error syscall spawn git` | git 이 없습니다. [guide.md](guide.md) 의 1절대로 git 을 설치하고 다시 실행합니다. |
+| `npm error code EALLOWGIT` | 명령에 `--allow-git=all` 이 빠졌습니다. git 이 없어서 나는 오류가 아닙니다. npm 12 부터는 git 주소에서 받는 일이 기본으로 막혀 있으므로, `npx --allow-git=all github:hiy2259/pstack-development-environment` 처럼 `npx` 바로 뒤에 옵션을 붙여 다시 실행합니다. |
 | `libatomic.so.1: cannot open shared object file` | Ubuntu 에 Node.js 가 쓰는 라이브러리가 없습니다. `sudo apt-get install -y libatomic1` 을 실행합니다. |
 | WSL 에서 `which node` 의 결과가 `/mnt/c/` 로 시작함 | Windows 에 설치한 Node.js 를 쓰고 있습니다. [guide.md](guide.md) 의 1절대로 Ubuntu 안에 Node.js 를 설치하고 창을 새로 엽니다. |
 | WSL 에서 `claude` 가 `Exec format error` 로 끝남 | WSL 1 을 쓰고 있습니다. PowerShell 에서 `wsl --list --verbose` 로 이름을 확인하고 `wsl --set-version <이름> 2` 로 WSL 2 로 바꿉니다. |
@@ -173,7 +176,7 @@ Claude Code 가 스스로 만드는 파일과 폴더는 남습니다. `~/.claude
 | 상태줄이나 규칙이 보이지 않음 | Claude Code 를 새로 엽니다. |
 | 설정 폴더를 `CLAUDE_CONFIG_DIR` 로 옮겨 쓰고 있음 | 그 변수가 정해진 터미널에서 설치합니다. 설치기가 그 폴더에 설치합니다. 다만 설치한 규칙과 가이드의 글에는 경로가 `~/.claude/…` 로 적혀 있어 맞지 않습니다. 그 경로는 옮긴 폴더의 경로로 바꿔 읽어야 합니다. |
 
-이 표로 풀리지 않으면 화면에 나온 글과 `npx github:hiy2259/pstack-development-environment status` 의 결과를 저장소 관리자에게 보내 주세요.
+이 표로 풀리지 않으면 화면에 나온 글과 `npx --allow-git=all github:hiy2259/pstack-development-environment status` 의 결과를 저장소 관리자에게 보내 주세요.
 
 ## 9. WSL 에 처음 설치하는 분께
 
@@ -181,13 +184,13 @@ Claude Code 가 스스로 만드는 파일과 폴더는 남습니다. `~/.claude
 
 1. WSL 의 Ubuntu 를 열고 `uname -r` 을 실행합니다. 결과에 `microsoft` 가 들어 있어야 합니다.
 2. 1절과 2절대로 설치합니다. 안내에 나온 명령을 그대로 실행했는데도 설치되지 않은 프로그램이 있으면 이름을 적어 둡니다.
-3. `npx github:hiy2259/pstack-development-environment verify` 의 마지막 줄을 적어 둡니다.
+3. `npx --allow-git=all github:hiy2259/pstack-development-environment verify` 의 마지막 줄을 적어 둡니다.
 4. `claude` 를 새로 열어 상태줄이 보이는지, 인사에 한국어로 답하는지 봅니다.
-5. `npx github:hiy2259/pstack-development-environment remove` 로 되돌린 뒤 다시 설치합니다.
+5. `npx --allow-git=all github:hiy2259/pstack-development-environment remove` 로 되돌린 뒤 다시 설치합니다.
 
 관리자에게 알려 줄 내용은 아래와 같습니다.
 
-- `uname -r` 의 결과와 `npx github:hiy2259/pstack-development-environment status` 의 결과
+- `uname -r` 의 결과와 `npx --allow-git=all github:hiy2259/pstack-development-environment status` 의 결과
 - 설치되지 않은 프로그램의 이름(없으면 없다고 적습니다)
 - `verify` 의 마지막 줄
 - 상태줄과 한국어 답변이 나왔는지

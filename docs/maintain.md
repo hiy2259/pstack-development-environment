@@ -153,7 +153,7 @@ python3 -B tests/test_update.py FirstRelease
 
 | 확인할 것 | 확인하는 방법 |
 |---|---|
-| GitHub 에서 받는 설치 | 이 저장소가 아닌 폴더에서 `npx github:hiy2259/pstack-development-environment plan` 을 실행합니다. 지금까지는 PC 에 있는 저장소의 경로를 주소로 써서 확인했습니다. |
+| GitHub 에서 받는 설치 | 이 저장소가 아닌 폴더에서 `npx --allow-git=all github:hiy2259/pstack-development-environment plan` 을 실행합니다. 지금까지는 PC 에 있는 저장소의 경로를 주소로 써서 확인했습니다. |
 | 새 버전 알림이 읽는 파일 | 로그인하지 않은 브라우저에서 `https://raw.githubusercontent.com/hiy2259/pstack-development-environment/HEAD/releases.json` 이 열리는지 봅니다. 저장소가 비공개면 열리지 않고 알림도 나오지 않습니다. |
 | 실제 Windows 의 WSL | [install.md](install.md) 의 「WSL 에 처음 설치하는 분께」대로 확인합니다. Ubuntu 컨테이너에서는 확인했습니다. |
 | macOS 에서 Homebrew 로 하는 설치 | 프로그램이 없는 Mac 에서 [guide.md](guide.md) 의 1절과 2절을 그대로 합니다. 지금까지는 가짜 `brew` 로 차례만 확인했습니다. |

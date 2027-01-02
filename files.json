@@ -81,11 +81,11 @@
   },
   {
     "path": "hooks/claude-dir-check.mjs",
-    "sha256": "2b11f751db19be3906e13141e1ed380a7495a5dcc702be03d2f5531c5951f4ce"
+    "sha256": "c3cbf0fd4644bce4186736749ab0dce41cabb61e02bcbb71c62060d16dc93176"
   },
   {
     "path": "hooks/claude-dir-guard.mjs",
-    "sha256": "ff3de61103a4171f7527e8653b0f8c582076281e5d77872129a1dd41ee4b2f1a"
+    "sha256": "ada1760677939733fc3ca71926a8457cd66c2f0427f92583325cf52a7ded3095"
   },
   {
     "path": "hooks/compact-recall.mjs",
@@ -97,11 +97,11 @@
   },
   {
     "path": "hooks/new-version-check.mjs",
-    "sha256": "afa9a4456b8c8f328c6ac6a3c1886cc97f927e80afcb43fc20269fb55937e00a"
+    "sha256": "f027434ebb73712e8dc0e1a35f53dd31a8c87a18ea83ee9b16f11c771130f10b"
   },
   {
     "path": "hooks/pstack-version-check.mjs",
-    "sha256": "400b71e2472197d7f2fc3be0b4b7fcdd2522f9c7257ad4412169d68c69293f14"
+    "sha256": "2a6834b72af3ca5497c50bcc083930b826d6b995d84b16778bb580abe619d007"
   },
   {
     "path": "hooks/rule-copy-check.mjs",

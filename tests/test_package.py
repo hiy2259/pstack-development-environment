@@ -99,9 +99,11 @@ class Generated(unittest.TestCase):
 
 class Content(unittest.TestCase):
     def test_저장소의_주소가_package_json_과_같다(self) -> None:
-        """설치 명령에 적힌 주소와 새 버전 알림이 읽는 주소. 저장소를 옮기면 모두 함께 바꿔야 한다."""
+        """설치 명령에 적힌 주소와 새 버전 알림이 읽는 주소. 저장소를 옮기면 모두 함께 바꿔야 한다.
+
+        npm 12 부터는 git 주소의 패키지를 기본으로 받지 않아, 명령마다 --allow-git=all 이 붙어 있어야 한다."""
         address = json.loads((ROOT / "package.json").read_bytes())["repository"]
-        command, read = f"npx {address}", f"https://raw.githubusercontent.com/{address.removeprefix('github:')}/HEAD/releases.json"
+        command, read = f"npx --allow-git=all {address}", f"https://raw.githubusercontent.com/{address.removeprefix('github:')}/HEAD/releases.json"
         uses = {"install.py": {command}, "add.py": {command}, "bin/cli.mjs": {command}, "README.md": {command}, "docs/install.md": {command},
                 "docs/guide.md": {command}, "docs/maintain.md": {command, read},
                 "payload/claude/hooks/pstack-version-check.mjs": {command}, "payload/claude/hooks/new-version-check.mjs": {command, read},
@@ -110,7 +112,7 @@ class Content(unittest.TestCase):
         for path in ROOT.rglob("*"):
             name = path.relative_to(ROOT).as_posix()
             if path.is_file() and path.suffix in (".py", ".mjs", ".md", ".sh", ".json") and not name.startswith("tests/"):
-                here = set(re.findall(r"npx github:[\w.-]+/[\w.-]+|https://raw\.githubusercontent\.com/(?!nvm-sh/|Homebrew/)[\w./-]+", path.read_text(encoding="utf-8")))
+                here = set(re.findall(r"npx (?:--allow-git=all )?github:[\w.-]+/[\w.-]+|https://raw\.githubusercontent\.com/(?!nvm-sh/|Homebrew/)[\w./-]+", path.read_text(encoding="utf-8")))
                 found |= {name: here} if here else {}
         self.assertEqual(uses, found)
 
@@ -129,11 +131,12 @@ class Content(unittest.TestCase):
         """권한 규칙의 별표는 아무 글이나 뜻한다. add 와 status 까지 물으면 평소 일이 멈춘다."""
         rules = [rule[5:-1] for rule in json.loads((ROOT / "payload/settings.json").read_bytes())["permissions"]["ask"] if "pstack-development-environment" in rule]
         name = "github:hiy2259/pstack-development-environment"
-        starts = [f"npx {name}", f"npx -y {name}", f"npx {name}#main", "npx git+https://github.com/hiy2259/pstack-development-environment.git",
-                  "npx git+https://github.com/hiy2259/pstack-development-environment.git#main", f"npm exec {name}", f"npm exec --yes {name} --", f"npm exec -- {name}#main"]
+        starts = [f"npx --allow-git=all {name}", f"npx {name}", f"npx -y {name}", f"npx {name}#main", "npx git+https://github.com/hiy2259/pstack-development-environment.git",
+                  "npx git+https://github.com/hiy2259/pstack-development-environment.git#main", f"npm exec {name}", f"npm exec --yes {name} --", f"npm exec -- {name}#main",
+                  f"npm exec --allow-git=all {name}"]
         changes = ["install", "update", "rollback", "remove", "--replace rules/a.md", "--keep rules/a.md", "--install-programs", "install --keep rules/a.md"]
         keeps = ["add .", "add ~/my-app --web React --pr --yes", "status", "status ~/my-app", "verify", "plan", "on ~/my-app", "off ~/my-app", "--help"]
-        for asked, commands in ((True, [*(s.removesuffix(" --") for s in starts), *(f"{s} {w}" for s in starts for w in changes)]), (False, [f"{s} {w}" for s in starts[:2] for w in keeps])):
+        for asked, commands in ((True, [*(s.removesuffix(" --") for s in starts), *(f"{s} {w}" for s in starts for w in changes)]), (False, [f"{s} {w}" for s in starts[:3] for w in keeps])):
             for command in commands:
                 with self.subTest(command):
                     self.assertEqual(asked, any(fnmatchcase(command, rule) for rule in rules))

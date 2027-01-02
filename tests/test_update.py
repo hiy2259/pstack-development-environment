@@ -170,7 +170,7 @@ class Update(Versions):
         self.same(updated, snapshot(self.home, own=True))
 
     def test_설치하지_않았으면_설치하는_명령을_알리고_멈춘다(self) -> None:
-        self.refuses("설치하려면: npx github:hiy2259/pstack-development-environment", args=("update",))
+        self.refuses("설치하려면: npx --allow-git=all github:hiy2259/pstack-development-environment", args=("update",))
 
     def test_pstack_을_꺼_두었거나_다른_버전을_쓰면_바꾸지_않고_알린다(self) -> None:
         self.install_old()
@@ -469,7 +469,7 @@ class Status(Versions):
         content = json.loads((self.package / "releases.json").read_bytes())[0]
         newer = {"content": "새것", "date": "2999-01-01", "changes": ["훅 하나를 뺌"], "required": False}
         lines = (([content], "새 버전: 없습니다. 지금 버전이 최신입니다."),
-                 ([newer, content], "새 버전: 2999-01-01\n    바뀐 내용: 훅 하나를 뺌\n    받으려면: npx github:hiy2259/pstack-development-environment update"),
+                 ([newer, content], "새 버전: 2999-01-01\n    바뀐 내용: 훅 하나를 뺌\n    받으려면: npx --allow-git=all github:hiy2259/pstack-development-environment update"),
                  ([{**newer, "required": True}, content], "새 버전: 2999-01-01 (꼭 받아야 하는 업데이트)\n    바뀐 내용"),
                  ("깨짐", "새 버전: 확인하지 못했습니다"))
         for releases, line in lines:

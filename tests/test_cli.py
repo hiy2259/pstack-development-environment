@@ -292,7 +292,7 @@ class Screen(Pc):
     def test_설치가_끝나면_다음에_할_일을_보인다(self) -> None:
         self.pc(MAC)
         out = self.tty(answers=[(GO, "y")])
-        self.assertIn("npx github:hiy2259/pstack-development-environment add <폴더>", out)
+        self.assertIn("npx --allow-git=all github:hiy2259/pstack-development-environment add <폴더>", out)
         self.assertIn("「로그인 화면을 만들어 줘」", out)
 
     def test_업데이트와_되돌리기는_바뀔_것과_세션을_닫으라는_안내를_보인_뒤_묻는다(self) -> None:
@@ -352,7 +352,7 @@ class Commands(Base):
     def test_status_는_설치하기_전과_뒤에_할_일을_알린다(self) -> None:
         before = snapshot(self.home, own=True)
         out = self.go("status")
-        for word in ("있음  Python", "있음  gh 2.96.0", "설치하지 않았습니다. 설치하려면: npx github:"):
+        for word in ("있음  Python", "있음  gh 2.96.0", "설치하지 않았습니다. 설치하려면: npx --allow-git=all github:"):
             self.assertIn(word, out)
         self.assertNotIn("저장소 ", out)   # 지금 폴더가 저장소가 아니면 저장소의 상태는 보이지 않는다
         self.same(before, snapshot(self.home, own=True))
@@ -406,7 +406,7 @@ class Commands(Base):
         for name in ("update", "rollback", "status"):
             self.assertIn(name, out)
         for args in (("--help",), ("install", "--help"), ("remove", "-h")):
-            self.refuses("npx github:hiy2259/pstack-development-environment", args=args, code=0)
+            self.refuses("npx --allow-git=all github:hiy2259/pstack-development-environment", args=args, code=0)
 
 
 @unittest.skipUnless(git_version() >= (2, 54), "git 2.54 보다 낮으면 전역 설정의 훅을 실행하지 않는다")

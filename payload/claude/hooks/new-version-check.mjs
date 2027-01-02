@@ -23,7 +23,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REMOTE = "https://raw.githubusercontent.com/hiy2259/pstack-development-environment/HEAD/releases.json";
-const UPDATE = "npx github:hiy2259/pstack-development-environment update";
+const UPDATE = "npx --allow-git=all github:hiy2259/pstack-development-environment update";
 const LIMIT_MS = 3000;
 const RETRY_MS = 60 * 60 * 1000;
 const LONGEST = 200;   // 바뀐 내용 한 줄의 글자 수

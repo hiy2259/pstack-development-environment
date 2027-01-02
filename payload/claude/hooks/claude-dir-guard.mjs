@@ -810,7 +810,7 @@ function remember([name, ...args], raws, state, passes, assign) {
 
 // ---------- 알림 ----------
 
-const UPDATE = "npx github:hiy2259/pstack-development-environment";
+const UPDATE = "npx --allow-git=all github:hiy2259/pstack-development-environment";
 const CAUSES = {
   write: ({ path: p }) => `${p.replaceAll(ANY, "…").replaceAll(BRACE, "{").replaceAll(FROM, "")} 는 설치한 개발 환경이라 Claude 가 바꾸지 않습니다.`,
   [CODE]: () => `명령에 적은 코드에 설정 폴더(${CONFIG})의 개발 환경 경로가 있어 막았습니다. 읽기만 하는 코드인지 훅이 가릴 수 없습니다.`,

@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 from common import clean_env, differ, put  # noqa: E402
 
 ADD, DEVKIT = HERE.parent / "add.py", HERE.parent / "payload/claude/helpers/devkit.py"
-INSTALL = "npx github:hiy2259/pstack-development-environment"
+INSTALL = "npx --allow-git=all github:hiy2259/pstack-development-environment"
 CANON, IGNORE = "design-canon/README.md", ".gitignore"
 NO_LINT = "린트가 없습니다. Claude에게 추가해 달라고 하세요"
 CTRL_C, CTRL_D = "\x03", "\x04"

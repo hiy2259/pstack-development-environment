@@ -15,19 +15,21 @@ macOS 와 Windows(WSL)에서 씁니다. Windows 에서는 PowerShell 이나 Git 
 먼저 아래 명령으로 설치합니다. npm 이 이 설치기를 내려받아도 되는지 `Ok to proceed? (y)` 로 물으면 엔터를 칩니다. 그다음 설치기가 무엇이 바뀌는지 보여 주고, 물은 뒤에 바꿉니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment
+npx --allow-git=all github:hiy2259/pstack-development-environment
 ```
+
+`--allow-git=all` 은 npm 이 GitHub 주소에서 설치기를 받도록 이 명령 한 번만 허락하는 옵션입니다. npm 12 부터는 이 옵션을 빼면 `EALLOWGIT` 오류로 멈춥니다.
 
 설치가 끝나면 훅과 플러그인이 동작하는지 확인합니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment verify
+npx --allow-git=all github:hiy2259/pstack-development-environment verify
 ```
 
 프로젝트를 시작할 때는 프로젝트 폴더를 준비합니다. 하지 않아도 됩니다.
 
 ```bash
-npx github:hiy2259/pstack-development-environment add ~/my-app
+npx --allow-git=all github:hiy2259/pstack-development-environment add ~/my-app
 ```
 
 - Node.js 와 git 이 먼저 있어야 합니다. 설치하는 방법은 [docs/guide.md](docs/guide.md) 의 1절에 있습니다. 그 밖에 필요한 프로그램이 없으면 설치 명령을 보여 주고, 물은 뒤 대신 설치합니다.
@@ -53,7 +55,7 @@ npx github:hiy2259/pstack-development-environment add ~/my-app
 
 ## 도움이 필요할 때
 
-설치기가 낸 화면과 `npx github:hiy2259/pstack-development-environment status` 의 결과를 이 저장소의 관리자에게 보내 주세요.
+설치기가 낸 화면과 `npx --allow-git=all github:hiy2259/pstack-development-environment status` 의 결과를 이 저장소의 관리자에게 보내 주세요.
 
 ## 다른 사람이 만든 것
 

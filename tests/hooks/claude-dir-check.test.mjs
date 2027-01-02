@@ -39,7 +39,7 @@ test("바뀐 파일과 없어진 파일의 이름, 되돌리는 명령을 사용
   assert.equal(out.hookSpecificOutput.hookEventName, "SessionStart");
   for (const text of [out.systemMessage, out.hookSpecificOutput.additionalContext]) {
     assert.match(text, /바뀐 파일 1개\(rules\/0\.md\), 없어진 파일 1개\(rules\/2\.md\)/);
-    assert.match(text, /npx \S+ --replace rules\/0\.md/);
+    assert.match(text, /npx --allow-git=all \S+ --replace rules\/0\.md/);
     assert.doesNotMatch(text, /rules\/1\.md/);
   }
   assert.match(out.hookSpecificOutput.additionalContext, /스스로 실행하지 않습니다/);
