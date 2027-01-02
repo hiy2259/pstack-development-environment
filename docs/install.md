@@ -162,6 +162,7 @@ Claude Code 가 스스로 만드는 파일과 폴더는 남습니다. `~/.claude
 | `claude update` 를 실행해도 Claude Code 의 버전이 낮음 | Homebrew 나 apt 로 설치한 Claude Code 는 `claude update` 로 올라가지 않습니다. macOS 에서는 `brew upgrade claude-code`, Ubuntu 에서는 `sudo apt update && sudo apt upgrade claude-code` 를 실행합니다. 그래도 2.1.353 보다 낮으면 `brew uninstall --cask claude-code` 나 `sudo apt remove claude-code` 로 지우고 `curl -fsSL https://claude.ai/install.sh \| bash` 로 다시 설치합니다. Homebrew 와 apt 에는 새 버전이 일주일쯤 늦게 나옵니다. |
 | `npm error syscall spawn git` | git 이 없습니다. [guide.md](guide.md) 의 1절대로 git 을 설치하고 다시 실행합니다. |
 | `npm error code EALLOWGIT` | 명령에 `--allow-git=all` 이 빠졌습니다. git 이 없어서 나는 오류가 아닙니다. npm 12 부터는 git 주소에서 받는 일이 기본으로 막혀 있으므로, `npx --allow-git=all github:hiy2259/pstack-development-environment` 처럼 `npx` 바로 뒤에 옵션을 붙여 다시 실행합니다. |
+| `npm error code EUNKNOWNCONFIG` | 옵션을 잘못 적었습니다. `--allow-git` 과 `all` 사이는 붙임표가 아니라 등호입니다(`--allow-git=all`). npm 12 는 모르는 옵션을 만나면 이 오류를 내고 멈춥니다. README 의 명령을 복사해 붙여 넣으면 틀리지 않습니다. |
 | `libatomic.so.1: cannot open shared object file` | Ubuntu 에 Node.js 가 쓰는 라이브러리가 없습니다. `sudo apt-get install -y libatomic1` 을 실행합니다. |
 | WSL 에서 `which node` 의 결과가 `/mnt/c/` 로 시작함 | Windows 에 설치한 Node.js 를 쓰고 있습니다. [guide.md](guide.md) 의 1절대로 Ubuntu 안에 Node.js 를 설치하고 창을 새로 엽니다. |
 | WSL 에서 `claude` 가 `Exec format error` 로 끝남 | WSL 1 을 쓰고 있습니다. PowerShell 에서 `wsl --list --verbose` 로 이름을 확인하고 `wsl --set-version <이름> 2` 로 WSL 2 로 바꿉니다. |
