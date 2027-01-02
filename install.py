@@ -1708,6 +1708,15 @@ def run_hook(command: str, given: Json, cwd: Path, extra: Json) -> tuple[str, st
     return done.stdout, done.stderr.strip() or (f"종료 {done.returncode}" if done.returncode else "")
 
 
+def update_hint(version: str) -> str:
+    """이 버전 뒤에 이 설치기의 버전이 나왔으면 실패한 까닭의 끝에 붙일 안내. 나오지 않았거나 확인하지 못했으면 빈 글이다."""
+    try:
+        news = released_since(version, str(PACKAGE / "releases.json"))
+    except Stop:
+        return ""
+    return f". 새 버전({news['date']})이 나왔습니다. 받으려면: {COMMAND} update" if news else ""
+
+
 def verify(plan: Plan) -> int:
     place, pkg, good, bad = plan.place, plan.pkg, 0, 0
 
@@ -1720,7 +1729,7 @@ def verify(plan: Plan) -> int:
         raise Stop(f"아직 설치하지 않았습니다. 먼저 {COMMAND} 를 실행하세요.")
     print("파일과 설정")
     off = [s.path for s in plan.steps if s.action not in QUIET]
-    check(f"설치한 파일 {len(plan.steps) - len(off)}개", not off, f"패키지와 다른 파일: {', '.join(off)}")
+    check(f"설치한 파일 {len(plan.steps) - len(off)}개", not off, f"패키지와 다른 파일: {', '.join(off)}{update_hint(plan.record['version']) if off else ''}")
     check("git 전역 설정에 올릴 때의 검사가 등록됨", bool(plan.hook.want) and plan.hook.new == plan.hook.raw, plan.hook.note or f"{COMMAND} 를 다시 실행하세요")
     check("settings.json 에 빠진 것이 없음", plan.settings == plan.current, f"{COMMAND} 를 다시 실행하세요")
     print("훅")

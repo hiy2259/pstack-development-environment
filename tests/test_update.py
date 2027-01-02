@@ -492,5 +492,31 @@ class Status(Versions):
         self.same(first, snapshot(self.home))
 
 
+class Verify(Versions):
+    def setUp(self) -> None:
+        super().setUp()
+        self.new = self.next_package("새것")
+        releases = [{"content": c, "date": d, "changes": ["바뀐 내용"], "required": False} for c, d in (("새것", "2027-02-01"), ("옛것", "2026-12-01"))]
+        put(self.new / "releases.json", json.dumps(releases))
+
+    def files_line(self) -> str:
+        """새 버전의 설치기로 확인했을 때 「설치한 파일」이 실패한 줄."""
+        out = self.go("verify", code=1, package=self.new)
+        [line] = [one for one in out.splitlines() if one.startswith("  실패 설치한 파일")]
+        self.assertIn(RULE, line)
+        return line
+
+    def test_앞_버전을_설치한_PC_에서는_새_버전과_받는_명령을_알린다(self) -> None:
+        self.install_old()
+        self.assertTrue(self.files_line().endswith(". 새 버전(2027-02-01)이 나왔습니다. 받으려면: npx --allow-git=all github:hiy2259/pstack-development-environment update"))
+        put(self.new / "releases.json", "깨짐")
+        self.assertNotIn("새 버전", self.files_line())
+
+    def test_같은_버전에서_파일만_달라졌으면_새_버전을_알리지_않는다(self) -> None:
+        self.go("install", package=self.new)
+        put(self.root / RULE, "내가 고친 규칙\n")
+        self.assertNotIn("새 버전", self.files_line())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
